@@ -2,7 +2,9 @@ Read when: starting ANY task (current state, recent work, open items).
 Verified: 2026-11-19 @ 7be47e1
 Covers: -
 
-# Status (2026-11-22)
+# Status (2026-11-26)
+
+- 2026-11-26 weekly-seo run (scheduled, branch `t3/weekly-seo-sweep`, NOT deployed): health gate passed (200, deploy drift clean). Fixes F-0139 to F-0143 and F-0145: Varanasi Junction distance 6–7 km -> owner-confirmed 5–6 km on transfer guide and best-hostels; `llms.txt` drops the unsourced "1 million lamps" and matches the Sarnath post (about 10 km); Hostel JSON-LD on gallery, privacy and blog index gains `logo` and `foundingDate` 2025-11-01; 6 same-cluster Read Next links; 2-day itinerary "Sunrise boat ride" at 9:00 relabelled "Morning". Report `seo-reports/2026-11-26.md`.
 
 - 2026-11-30: on the Ubuntu PC, the Instagram media mirror (`Hostel Content`, 366 files, 6.7 GB) now lives only on the Seagate external drive at `/run/media/naveen-kumar/Seagate/Hostel Content` (sha256-verified copy; local copy deleted). No sync script feeds it any more (`scripts/sync-instagram-media.sh` was removed in `ba8fab0`, 2026-11-04). Project folders moved from `~/Projects/Projects/*` to `~/Projects/*`.
 
