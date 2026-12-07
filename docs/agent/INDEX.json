@@ -66,7 +66,7 @@
     {
       "file": "DATA.md",
       "read_when": "touching order files, rate-limit state, SEO ledger/report data, or asking \"where is X stored\" (there is no database).",
-      "verified_commit": "2026-12-07 @ c60be3a",
+      "verified_commit": "2026-12-07 @ c6b5f85",
       "covers": [
         "api/lib/config.php",
         "api/lib/booking.php",
@@ -305,7 +305,7 @@
       "read_when": "starting ANY task (current state, recent work, open items).",
       "verified_commit": "2026-11-19 @ 7be47e1",
       "covers": [],
-      "tokens_est": 7871
+      "tokens_est": 7918
     },
     {
       "file": "STRUCTURE.md",
