@@ -27,7 +27,7 @@ Covers: scripts/deploy.sh,scripts/indexnow-submit.sh,.claude/seo/*.sh,.claude/se
 `grep -rl 'components/<file>.js?v=' --include='*.html' . | xargs sed -i '' 's/<file>\.js?v=[0-9a-z]*/<file>.js?v=NEWDATE/g'` (macOS sed; header of `scripts/deploy.sh`). Skill: `.claude/skills/cache-bust-check`.
 
 ## Blocked by hook
-`deploy.sh` commands whose text matches `deploy\.sh.+(diag|debug|test)` are refused (`.claude/hooks/block-diagnostic-file-deploy`).
+`deploy.sh` commands whose text matches `deploy\.sh.+(diag|debug|test)` are refused (`project_sync.py pre` guard).
 
 ## Not run (unknown)
 `deploy.sh`, `indexnow-submit.sh`, `extract-all.sh`, E2E: need credentials or touch production.

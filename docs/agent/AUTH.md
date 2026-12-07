@@ -1,6 +1,6 @@
 Read when: touching anything that proves identity or protects data (signatures, secrets, cancel lookup, hooks, access to the host).
 Verified: 2026-11-06 @ 57a98c6
-Covers: api/lib/razorpay.php,api/cancel-booking.php,api/razorpay-webhook.php,api/.htaccess,.htaccess,.claude/hooks/*
+Covers: api/lib/razorpay.php,api/cancel-booking.php,api/razorpay-webhook.php,api/.htaccess,.htaccess
 
 # Auth
 
@@ -15,7 +15,7 @@ The public site has NO user accounts, sessions or roles. Trust is established pe
 | eZee | `EZEE_HOTEL_CODE`+`EZEE_API_KEY` / `EZEE_AUTH_CODE` | `api/lib/ezee.php` |
 
 ## Secrets handling
-- `api/secrets.php`: git-ignored, uploaded by hand, denied by `api/.htaccess` and the Claude hook `block-creds-edit`. Agents never read/print/edit it. Template: `api/secrets.example.php`.
+- `api/secrets.php`: git-ignored, uploaded by hand, denied by `api/.htaccess` and the `project_sync.py pre` guard (Claude and Codex; Codex is also sandbox-denied the file). Agents never read/print/edit it. Template: `api/secrets.example.php`.
 - Env files `~/.config/mosaic-seo/env` and `razorpay.env` (mode 600): source in the same shell, never print.
 - `bookings_log()` strips control chars and masks `APIKey=` values.
 - Owner-level access (not in repo): Hostinger hPanel/FTP, eZee extranet, Razorpay dashboard, Google/Bing consoles. Only the owner holds them (owner-confirmed 2026-10-29).

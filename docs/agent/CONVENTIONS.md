@@ -16,7 +16,7 @@ Covers: components/*.js,styles/global.css,PRODUCT.md,.htaccess,blog/*/index.html
 | Positioning | Keep "Premium budget hostel near Assi Ghat" and SEO-established copy structure unless the owner says otherwise |
 | Scope lock (SEO runs) | Touch only html, `styles/`, `components/`, `sitemap.xml`, `sitemap-images.xml`, `robots.txt`, `llms.txt`, verified SEO 301s in `.htaccess`, `seo-reports/` |
 | Debug files | Never deploy diagnostic/debug/test files (a hook blocks the obvious names) |
-| Credentials | Never edit or print `api/secrets.php`; hook blocks Write/Edit (`.claude/hooks/block-creds-edit`) |
+| Credentials | Never edit or print `api/secrets.php`; `project_sync.py pre` blocks agent edits |
 
 ## New blog post checklist
 1. `blog/<slug>/index.html` with canonical `https://www.mosaichostels.com/blog/<slug>/`, JSON-LD, Read Next links; copy an existing post as the template.

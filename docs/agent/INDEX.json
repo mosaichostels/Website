@@ -33,10 +33,9 @@
         "api/cancel-booking.php",
         "api/razorpay-webhook.php",
         "api/.htaccess",
-        ".htaccess",
-        ".claude/hooks/*"
+        ".htaccess"
       ],
-      "tokens_est": 512
+      "tokens_est": 522
     },
     {
       "file": "COMMANDS.md",
@@ -48,7 +47,7 @@
         ".claude/seo/*.sh",
         ".claude/seo/live_check.py"
       ],
-      "tokens_est": 782
+      "tokens_est": 777
     },
     {
       "file": "CONVENTIONS.md",
@@ -61,7 +60,7 @@
         ".htaccess",
         "blog/*/index.html"
       ],
-      "tokens_est": 1043
+      "tokens_est": 1039
     },
     {
       "file": "DATA.md",
@@ -93,10 +92,9 @@
         "scripts/indexnow-submit.sh",
         ".htaccess",
         ".claude/seo/deploy-drift.sh",
-        ".claude/seo/live_check.py",
-        ".claude/hooks/block-diagnostic-file-deploy"
+        ".claude/seo/live_check.py"
       ],
-      "tokens_est": 622
+      "tokens_est": 611
     },
     {
       "file": "ENVIRONMENT.md",
@@ -106,10 +104,9 @@
         "api/secrets.example.php",
         "api/alert-email.php",
         "scripts/deploy.sh",
-        ".claude/settings.json",
-        ".claude/hooks/*"
+        ".claude/settings.json"
       ],
-      "tokens_est": 1222
+      "tokens_est": 1094
     },
     {
       "file": "EXTERNAL.md",
@@ -206,10 +203,9 @@
         "api/lib/*.php",
         "api/*.php",
         ".htaccess",
-        "scripts/deploy.sh",
-        ".claude/hooks/*"
+        "scripts/deploy.sh"
       ],
-      "tokens_est": 2505
+      "tokens_est": 2501
     },
     {
       "file": "INTEGRATIONS.md",

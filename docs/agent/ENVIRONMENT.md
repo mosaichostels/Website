@@ -1,6 +1,6 @@
 Read when: you need credentials by name, local tooling paths, hooks, or scheduled jobs. Names only, never values.
 Verified: 2026-12-07 @ d8acb38
-Covers: api/secrets.example.php,api/alert-email.php,scripts/deploy.sh,.claude/settings.json,.claude/hooks/*
+Covers: api/secrets.example.php,api/alert-email.php,scripts/deploy.sh,.claude/settings.json
 
 # Environment
 
@@ -26,15 +26,12 @@ IndexNow key file is public by design: `140ef5ae933ea27ef5ec39a4c06690e1.txt` at
 |---|---|
 | `php` CLI | selftest, E2E, deploy of PHP (8.5.12 here) |
 | `lftp` | `deploy.sh` |
-| `jq` | the repo guard scripts in `.claude/hooks/` |
 
 ## Scheduled job
 
 ## Hooks (guardrails)
 | Hook | Where | Effect |
 |---|---|---|
-| `block-creds-edit` | `.claude/hooks/block-creds-edit` | Blocks edits to any path ending `api/secrets.php`. Script present but not wired in `settings.json`; `project_sync.py pre` enforces the same rule. |
-| `block-diagnostic-file-deploy` | `.claude/hooks/block-diagnostic-file-deploy` | Blocks `deploy.sh` with diag/debug/test in the command. Script present but not wired in `settings.json`; `project_sync.py pre` enforces the same rule. |
 | `project_sync.py pre` | `.claude/settings.json` (Claude) | Project-sync reminder from `~/.claude/hooks/project_sync.py` |
 | `project_sync.py pre/post` | `/etc/codex/hooks.json` (managed machine-wide for Codex) | `~/.codex/hooks/project_sync.py` runs the guard on Bash, apply_patch, Edit, Write, MultiEdit and NotebookEdit and the post-edit hook on apply_patch, Edit and Write. The script selects rules by repo name, so behavior is unchanged |
 

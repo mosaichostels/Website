@@ -1,6 +1,6 @@
 Read when: before editing anything risky: payments, deploys, redirects, cache versions, secrets, worktrees, agent config.
 Verified: 2026-12-07 @ d8acb38
-Covers: api/lib/*.php,api/*.php,.htaccess,scripts/deploy.sh,.claude/hooks/*
+Covers: api/lib/*.php,api/*.php,.htaccess,scripts/deploy.sh
 
 # Gotchas
 
