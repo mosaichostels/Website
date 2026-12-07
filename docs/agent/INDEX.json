@@ -213,7 +213,7 @@
         "scripts/deploy.sh",
         ".claude/hooks/*"
       ],
-      "tokens_est": 2570
+      "tokens_est": 2609
     },
     {
       "file": "INTEGRATIONS.md",
