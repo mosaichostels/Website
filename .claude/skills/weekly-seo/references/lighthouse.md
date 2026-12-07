@@ -2,6 +2,14 @@
 
 > Moved from SKILL.md (commit 2b335f1). Dated numbers are historical; the newest report in seo-reports/ has current values.
 
+- **Since 2026-12-07 the sweep runs through the PSI API, not Unlighthouse.**
+  Hostinger's CDN answers local Lighthouse with a JS challenge (HTTP 403,
+  `/hcdn-cgi/jschallenge`); PSI runs from Google and passes. The extractor
+  makes one mobile PSI call per sitemap URL (~20 s each, `GOOGLE_API_KEY`
+  from the env file) and writes the same `unlighthouse` bundle shape, so
+  `normalize.py` and older bundles still compare. Every sitemap URL is
+  audited (no route sampling). The Unlighthouse notes below are history.
+
 - **Unlighthouse and drift — `.claude/seo/lighthouse-drift-extract.py`.**
   Multi-page Lighthouse across the sitemap plus the claude-seo drift
   comparison. Flags: `--key-pages` (3 routes, ~1 min vs ~5), `--skip-sweep`,
