@@ -110,7 +110,7 @@
         ".codex/hooks.json",
         ".claude/hooks/*"
       ],
-      "tokens_est": 838
+      "tokens_est": 921
     },
     {
       "file": "EXTERNAL.md",
@@ -213,7 +213,7 @@
         "scripts/deploy.sh",
         ".claude/hooks/*"
       ],
-      "tokens_est": 2489
+      "tokens_est": 2515
     },
     {
       "file": "INTEGRATIONS.md",
@@ -305,7 +305,7 @@
       "read_when": "starting ANY task (current state, recent work, open items).",
       "verified_commit": "2026-11-19 @ 7be47e1",
       "covers": [],
-      "tokens_est": 7569
+      "tokens_est": 7871
     },
     {
       "file": "STRUCTURE.md",

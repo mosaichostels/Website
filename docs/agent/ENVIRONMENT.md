@@ -18,7 +18,7 @@ Covers: api/secrets.example.php,api/alert-email.php,scripts/deploy.sh,.claude/se
 
 ## SEO tooling (`~/.config/mosaic-seo/env`, mode 600; `source` it in the same command, never print)
 Names present: `SITE_URL`, `GCP_PROJECT_ID`, `GOOGLE_API_KEY`, `GSC_PROPERTY`, `GA4_PROPERTY_ID`, `BING_WEBMASTER_API_KEY`, `CLARITY_API_TOKEN`, `INDEXNOW_KEY`, `INDEXNOW_KEY_LOCATION`, `HOSTINGER_API_TOKEN`, `HOSTINGER_USERNAME`.
-Venv `~/.config/mosaic-seo/venv/bin/python3` is referenced by scripts but was NOT found on 2026-10-23 (re-create with `.claude/seo/setup-platforms.sh`). Google creds JSON in `~/.config/claude-seo/google-api.json` (per skill) and `~/.config/mosaic-seo/` (service account / OAuth files exist; contents not read).
+Venv `~/.config/mosaic-seo/venv/bin/python3` is per machine: on the Ubuntu PC it was missing until 2026-12-07, when it was rebuilt from the claude-seo plugin's `requirements.txt`. `~/.config/claude-seo/google-api.json` (points Google tools at `~/.config/mosaic-seo/gcp-sa.json`) and the `~/.cache/claude-seo/drift` symlink are also per machine; without the JSON, GSC Search Analytics falls back to gcloud ADC and gets "Permission denied". Unlighthouse is a global npm install (`npm install -g unlighthouse`). `setup-platforms.sh` writes all of these, but its gcloud steps and macOS `sed -i ''` make running only its local steps safer on Linux.
 IndexNow key file is public by design: `140ef5ae933ea27ef5ec39a4c06690e1.txt` at the site root.
 
 ## Local tools
