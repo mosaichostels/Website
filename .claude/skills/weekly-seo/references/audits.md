@@ -5,17 +5,12 @@
 ## (c) Audits
 
 The weekly audit has 15 specialist checks. Claude runs the `claude-seo` agents
-through its Agent/Task tools; Codex runs the matching `seo-*` specialist skills
-through the installed `seo` orchestrator. The `seo-audit`, `seo-unlighthouse`
+through its Agent/Task tools. The `seo-audit`, `seo-unlighthouse`
 and `seo-bing` entry skills are not separate weekly checks: the specialists plus
-the Lighthouse and Bing extractors cover them. Verify the active client's
-specialist files before assuming a new capability belongs in the batch.
+the Lighthouse and Bing extractors cover them. Check the installed
+`claude-seo` specialist files before adding a new check to the batch.
 
-**Concurrent, via the active client's native delegation (15 checks):**
-
-For Codex, read each `claude-seo:seo-*` label below as the corresponding
-`seo-*` skill from `~/.codex/skills/`; the audit intent and dedupe rules are
-shared, while delegation syntax is client-native.
+**Run the 15 agents concurrently.**
 
 **Discovery + Crawlability (2)**
 - `claude-seo:seo-technical` — crawlability, indexability, URL structure, canonicals, mobile

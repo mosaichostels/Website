@@ -1,6 +1,6 @@
 Read when: you need credentials by name, local tooling paths, hooks, or scheduled jobs. Names only, never values.
-Verified: 2026-11-06 @ 57a98c6
-Covers: api/secrets.example.php,api/alert-email.php,scripts/deploy.sh,.claude/settings.json,.codex/hooks.json,.claude/hooks/*
+Verified: 2026-12-07 @ d8acb38
+Covers: api/secrets.example.php,api/alert-email.php,scripts/deploy.sh,.claude/settings.json,.claude/hooks/*
 
 # Environment
 
@@ -26,17 +26,19 @@ IndexNow key file is public by design: `140ef5ae933ea27ef5ec39a4c06690e1.txt` at
 |---|---|
 | `php` CLI | selftest, E2E, deploy of PHP (8.5.12 here) |
 | `lftp` | `deploy.sh` |
-| `jq` | the two Claude hooks |
+| `jq` | the repo guard scripts in `.claude/hooks/` |
 
 ## Scheduled job
 
 ## Hooks (guardrails)
 | Hook | Where | Effect |
 |---|---|---|
-| `block-creds-edit` | `.claude/settings.json` PreToolUse `Write\|Edit` | Blocks edits to any path ending `api/secrets.php` |
-| `block-diagnostic-file-deploy` | `.claude/settings.json` PreToolUse `Bash` | Blocks `deploy.sh` with diag/debug/test in the command |
-| `project_sync.py pre` | `.claude/settings.local.json` (Claude, ignored) and `.codex/hooks.json` (Codex) | Shared project-sync reminder hook in `~/.agents/hooks/` |
-Codex has no equivalent of the two blocking hooks: keep the same discipline manually.
+| `block-creds-edit` | `.claude/hooks/block-creds-edit` | Blocks edits to any path ending `api/secrets.php`. Script present but not wired in `settings.json`; `project_sync.py pre` enforces the same rule. |
+| `block-diagnostic-file-deploy` | `.claude/hooks/block-diagnostic-file-deploy` | Blocks `deploy.sh` with diag/debug/test in the command. Script present but not wired in `settings.json`; `project_sync.py pre` enforces the same rule. |
+| `project_sync.py pre` | `.claude/settings.json` (Claude) | Project-sync reminder from `~/.claude/hooks/project_sync.py` |
+| `project_sync.py pre/post` | `/etc/codex/hooks.json` (managed machine-wide for Codex) | `~/.codex/hooks/project_sync.py` runs the guard on Bash, apply_patch, Edit, Write, MultiEdit and NotebookEdit and the post-edit hook on apply_patch, Edit and Write. The script selects rules by repo name, so behavior is unchanged |
+
+On this machine, the sandbox enforces `deny_read` from `/etc/codex/requirements.toml` for `api/secrets.php`, blocking Codex from reading or writing it.
 
 ## MCP
-`razorpay`: official local server (github.com/razorpay/razorpay-mcp-server @ `7950d51d118c`, built with Go into `~/.local/share/mosaic-seo/razorpay-mcp/`), started read-only by `~/.config/mosaic-seo/mcp/razorpay.sh` for Claude and Codex (user scope, via `~/.agents/mcp/servers.json` + `sync.py`). Keys: `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` in `~/.config/mosaic-seo/razorpay.env` (mode 600, never in the repo). The hosted `mcp.razorpay.com` OAuth sign-in returns 406 for local callbacks, so it is not used.
+`razorpay`: official local server (github.com/razorpay/razorpay-mcp-server @ `7950d51d118c`, built with Go into `~/.local/share/mosaic-seo/razorpay-mcp/`), started read-only by `~/.config/mosaic-seo/mcp/razorpay.sh` for Claude and Codex. Keys: `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` in `~/.config/mosaic-seo/razorpay.env` (mode 600, never in the repo). The hosted `mcp.razorpay.com` OAuth sign-in returns 406 for local callbacks, so it is not used.

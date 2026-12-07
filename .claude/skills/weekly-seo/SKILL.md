@@ -13,15 +13,14 @@ submission, re-baseline and commit.
 
 ## Credentials
 `~/.config/mosaic-seo/env` holds them; `./.claude/seo/setup-platforms.sh` is the
-idempotent one-time wiring. Google tooling reads `~/.config/claude-seo/google-api.json`
-as Codex SEO's migration fallback; Codex-native credentials belong under
-`~/.config/codex-seo/`. Source the env for Bing, Clarity and IndexNow calls:
+idempotent one-time wiring. Google tooling reads `~/.config/claude-seo/google-api.json`.
+Source the env for Bing, Clarity and IndexNow calls:
 `source ~/.config/mosaic-seo/env &&`. **Never** expose credentials in transcript or logs.
 ## Scope lock
 Touchable: `*.html`, `styles/`, `components/`, `sitemap.xml`, `sitemap-images.xml`, `robots.txt`,
 `llms.txt`, verified SEO 301 redirects in `.htaccess`, `seo-reports/`, and,
 for facts only and never rules (see
-Self-improvement), `.claude/skills/weekly-seo/SKILL.md` and `references/*.md`; Codex exposes this source through `.codex/skills/weekly-seo`.
+Self-improvement), `.claude/skills/weekly-seo/SKILL.md` and `references/*.md`.
 
 Off limits for automatic edits: `api/` (PHP endpoints, Razorpay, eZee PMS),
 `scripts/deploy.sh`, `.claude/hooks/`, anything under `~/.config/`. A booking or
@@ -37,19 +36,13 @@ static HTML by design.
 ## Toolchain
 ```bash
 CLAUDE_SEO="$(ls -d "$HOME"/.claude/plugins/cache/*/claude-seo/*/scripts 2>/dev/null | sort -V | tail -1)"
-CODEX_SEO="$HOME/.codex/skills/seo/scripts"
 CLAUDE_SEOPY="$HOME/.config/mosaic-seo/venv/bin/python3"
-CODEX_SEOPY="$HOME/.codex/skills/seo/.venv/bin/python"
-# Set SEO_CLIENT=codex for Codex; Claude is the default.
-if [[ "${SEO_CLIENT:-claude}" == codex ]]; then
-  SEO="$CODEX_SEO"; SEOPY="$CODEX_SEOPY"
-else
-  SEO="$CLAUDE_SEO"; SEOPY="$CLAUDE_SEOPY"
-fi
+SEO="$CLAUDE_SEO"
+SEOPY="$CLAUDE_SEOPY"
 ```
 
-Use the active client's executable (`$CLAUDE_SEOPY` or `$CODEX_SEOPY`), never bare
-`python3`; each SEO suite has its own venv.
+Run SEO scripts with `$SEOPY` to use the project's SEO virtual environment.
+Never hand-roll an auditor that duplicates the installed SEO skills.
 
 ## Run order
 Steps (a) to (h) below. Detail lives in `references/`: read the file for the source
@@ -96,7 +89,7 @@ freshness lags. For ad-hoc questions the MCP servers `mosaic-gsc`, `mosaic-ga4`,
 ## (c) Audits
 Three groups, all required:
 
-1. **Platform-native SEO audits:** Claude runs the 15 `claude-seo` specialist agents; Codex runs the installed `seo` orchestrator and its `seo-*` specialist skills. The mapping and dedupe rule are in `references/audits.md`.
+1. **Platform-native SEO audits:** Claude runs the 15 `claude-seo` specialist agents. See `references/audits.md` for the agent list and dedupe rule.
 2. **AI platform read-check:** `./.claude/seo/ai-visibility.sh` (`references/ai-visibility.md`).
 3. **Keyword demand:** striking-distance GSC queries plus a Bing cross-check (`references/keywords.md`).
 
@@ -142,17 +135,17 @@ The URL is positional (no `--url` flag). Add `--skip-cwv` while the PageSpeed ke
 is unconfigured.
 
 ```bash
-[[ "${SEO_CLIENT:-claude}" == codex ]] && CACHE_DEFAULT=codex-seo || CACHE_DEFAULT=claude-seo
-DRIFT_CACHE="$HOME/.cache/${SEO_CACHE_NAME:-$CACHE_DEFAULT}/drift"
+DRIFT_CACHE="$HOME/.cache/${SEO_CACHE_NAME:-claude-seo}/drift"
 [ -L "$DRIFT_CACHE" ] || [ -d "$DRIFT_CACHE" ] || mkdir -p "$DRIFT_CACHE"
 for u in / /book-now /blog/; do
   "$SEOPY" "$SEO/drift_baseline.py" --skip-cwv "https://www.mosaichostels.com$u"
 done
 ```
 
-The cache follows `SEO_CLIENT` (`claude-seo`, or `codex-seo` for Codex); override
-with `SEO_CACHE_NAME`. Keep the baselines separate. Skip while drift is unresolved; with no baseline, note the
-week had no comparison.
+The cache directory defaults to `~/.cache/claude-seo/drift`. Set
+`SEO_CACHE_NAME` to override the cache directory name under `~/.cache/`.
+Skip while drift is unresolved. If there is no baseline, note that the week had
+no comparison.
 
 ## (h) Report
 Write `seo-reports/YYYY-MM-DD.md` using `references/report.md`, with the metric table

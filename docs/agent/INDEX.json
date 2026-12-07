@@ -66,7 +66,7 @@
     {
       "file": "DATA.md",
       "read_when": "touching order files, rate-limit state, SEO ledger/report data, or asking \"where is X stored\" (there is no database).",
-      "verified_commit": "2026-12-07 @ c6b5f85",
+      "verified_commit": "2026-12-07 @ d8acb38",
       "covers": [
         "api/lib/config.php",
         "api/lib/booking.php",
@@ -75,14 +75,14 @@
         "api/reconcile-pending.php",
         "seo-reports/data/*"
       ],
-      "tokens_est": 952
+      "tokens_est": 954
     },
     {
       "file": "DECISIONS.md",
       "read_when": "proposing a change that might contradict an earlier choice, or asking why something is the way it is.",
-      "verified_commit": "2026-11-06 @ 57a98c6",
+      "verified_commit": "2026-12-07 @ d8acb38",
       "covers": [],
-      "tokens_est": 1091
+      "tokens_est": 1188
     },
     {
       "file": "DEPLOY.md",
@@ -101,23 +101,22 @@
     {
       "file": "ENVIRONMENT.md",
       "read_when": "you need credentials by name, local tooling paths, hooks, or scheduled jobs. Names only, never values.",
-      "verified_commit": "2026-11-06 @ 57a98c6",
+      "verified_commit": "2026-12-07 @ d8acb38",
       "covers": [
         "api/secrets.example.php",
         "api/alert-email.php",
         "scripts/deploy.sh",
         ".claude/settings.json",
-        ".codex/hooks.json",
         ".claude/hooks/*"
       ],
-      "tokens_est": 1104
+      "tokens_est": 1222
     },
     {
       "file": "EXTERNAL.md",
       "read_when": "you need to know which outside account, console or document holds something. No secrets here.",
-      "verified_commit": "2026-11-06 @ 57a98c6",
+      "verified_commit": "2026-12-07 @ d8acb38",
       "covers": [],
-      "tokens_est": 339
+      "tokens_est": 340
     },
     {
       "file": "FLOWS/booking.md",
@@ -171,29 +170,26 @@
     {
       "file": "FLOWS/payment-recovery.md",
       "read_when": "a guest paid but has no eZee reservation, an alert email arrived, or you change the cron sweep or order folders.",
-      "verified_commit": "2026-11-06 @ 57a98c6",
+      "verified_commit": "2026-12-07 @ d8acb38",
       "covers": [
         "api/reconcile-pending.php",
         "api/lib/booking.php",
         "api/lib/config.php",
-        ".claude/skills/reconcile-payment/SKILL.md",
-        ".agents/skills/reconcile-payment/SKILL.md"
+        ".claude/skills/reconcile-payment/SKILL.md"
       ],
-      "tokens_est": 668
+      "tokens_est": 663
     },
     {
       "file": "FLOWS/weekly-seo.md",
       "read_when": "the owner asks for \"weekly SEO\", or you edit the weekly-seo skill, extractors or the findings ledger.",
-      "verified_commit": "2026-11-06 @ 57a98c6",
+      "verified_commit": "2026-12-07 @ d8acb38",
       "covers": [
         ".claude/skills/weekly-seo/SKILL.md",
         ".claude/skills/weekly-seo/references/*.md",
-        ".agents/skills/weekly-seo/SKILL.md",
-        ".agents/skills/weekly-seo/references/*.md",
         ".claude/seo/*.py",
         ".claude/seo/*.sh"
       ],
-      "tokens_est": 648
+      "tokens_est": 573
     },
     {
       "file": "GLOSSARY.md",
@@ -205,7 +201,7 @@
     {
       "file": "GOTCHAS.md",
       "read_when": "before editing anything risky: payments, deploys, redirects, cache versions, secrets, worktrees, agent config.",
-      "verified_commit": "2026-11-06 @ 57a98c6",
+      "verified_commit": "2026-12-07 @ d8acb38",
       "covers": [
         "api/lib/*.php",
         "api/*.php",
@@ -213,7 +209,7 @@
         "scripts/deploy.sh",
         ".claude/hooks/*"
       ],
-      "tokens_est": 2614
+      "tokens_est": 2505
     },
     {
       "file": "INTEGRATIONS.md",
@@ -303,25 +299,23 @@
     {
       "file": "STATUS.md",
       "read_when": "starting ANY task (current state, recent work, open items).",
-      "verified_commit": "2026-11-19 @ 7be47e1",
+      "verified_commit": "2026-12-07 @ d8acb38",
       "covers": [],
-      "tokens_est": 8057
+      "tokens_est": 8220
     },
     {
       "file": "STRUCTURE.md",
       "read_when": "you need to find where something lives, or decide where a new file goes.",
-      "verified_commit": "2026-11-06 @ 57a98c6",
+      "verified_commit": "2026-12-07 @ d8acb38",
       "covers": [
         "api/*.php",
         "api/lib/*.php",
         "components/*.js",
         "scripts/*",
         ".claude/settings.json",
-        ".codex/hooks.json",
-        ".claude/skills/*/SKILL.md",
-        ".agents/skills/*/SKILL.md"
+        ".claude/skills/*/SKILL.md"
       ],
-      "tokens_est": 998
+      "tokens_est": 951
     },
     {
       "file": "TESTING.md",

@@ -1,5 +1,5 @@
 Read when: before editing anything risky: payments, deploys, redirects, cache versions, secrets, worktrees, agent config.
-Verified: 2026-11-06 @ 57a98c6
+Verified: 2026-12-07 @ d8acb38
 Covers: api/lib/*.php,api/*.php,.htaccess,scripts/deploy.sh,.claude/hooks/*
 
 # Gotchas
@@ -48,13 +48,13 @@ Covers: api/lib/*.php,api/*.php,.htaccess,scripts/deploy.sh,.claude/hooks/*
 - Not verified live: `cancel-booking.php` end to end. eZee's FetchSingleBooking does not return a reservation that has no payment posted yet (test reservations made without AddPayment came back "No Reservation Found" for 60 s), while paid and OTA reservations are found. A paid test (AddPayment, then cancel) would be needed, and it leaves a payment line in eZee.
 - Live test method (2026-10-27): create a fake `ZZTEST` reservation (`zztest@example.com`) with the site's own `ezee.php`, then CancelBooking at once. Reservations 1764 to 1792 were created this way and all show Cancelled in eZee. Never post a payment to a test reservation.
 
-## Agent config layout (consolidation checked 2026-10-23)
-- `.claude/` is the source: `settings.json` (tracked), `settings.local.json` (machine-local, git-ignored, never symlink), `hooks/`, `agents/`, `skills/`, `seo/`.
-- `.codex/hooks.json` kept: Codex-only hook format; Claude's equivalent lives in `settings.local.json`. `.codex/agents/security-reviewer.toml` is Codex's copy of `.claude/agents/security-reviewer.md`. `.codex/skills/weekly-seo` is a symlink to `.claude/skills/weekly-seo` (`.codex/` is git-excluded). `.agents/skills/{cache-bust-check,reconcile-payment,weekly-seo}` (untracked, 2026-10-29) are separate copies, NOT symlinks, and `weekly-seo` already differs from `.claude/` (wording of credentials, toolchain, tooling notes): edit `.claude/` first, then sync `.agents/` by hand and `diff -r` them.
+## Agent config layout
+- Project skills live in `.claude/skills/` and run on Claude. `.claude/settings.local.json` is machine-local, git-ignored and should stay a regular file.
+- Claude still uses `.claude/settings.json` to call `~/.claude/hooks/project_sync.py`. Codex uses the managed machine-wide `/etc/codex/hooks.json` to call `~/.codex/hooks/project_sync.py` `pre/post` with rules selected by repo name. See ENVIRONMENT for matchers.
 - `AGENTS.md` is the single instruction file; `CLAUDE.md` is `@AGENTS.md`. `AGENTS.md` also says "follow `~/.codex/AGENTS.md`", the global rules file.
 
 - `book-now.js:378` (`setQty`) caps a room quantity at `room.available`; past the cap it shows "Only N rooms left" (line 383).
-- Drift baselines: the plugin hardcodes `~/.cache/claude-seo/drift`, which cleanups wipe. Already mitigated: it is a symlink to `~/.local/share/mosaic-seo/drift` (Codex: `~/.cache/codex-seo/drift` -> `.../drift-codex`), set up by `.claude/seo/lighthouse-drift-extract.py:72`. If a symlink is missing, recreate it before running or baselines are lost.
+- Drift baselines: the plugin hardcodes `~/.cache/claude-seo/drift`, which cleanups wipe. Already mitigated: it is a symlink to `~/.local/share/mosaic-seo/drift`, set up by `.claude/seo/lighthouse-drift-extract.py:72`. If a symlink is missing, recreate it before running or baselines are lost.
 - FTP (`deploy-test.env`) lands in the docroot `/`; `ezee-pending-orders/` and `bookings.log` sit above it (`api/lib/config.php:40`) and cannot be read over FTP. Use hPanel File Manager (checked 2026-10-29).
 - `bookings.log` is readable only by downloading `ezee-pending-orders` from hPanel File Manager (zip). The 2026-10-29 copy shows an `ALERT PAID but booking NOT created` on 2026-10-26 (the multi-night bug fixed in `fd29588`); order folders then held 7 abandoned, 2 done, 3 failed.
 - Since 2026-11-23, cron also emails `ALERT unpaid order abandoned` when it parks an unpaid order after 24 hours; this is an owner notification, not a guest email.

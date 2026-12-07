@@ -1,16 +1,16 @@
 Read when: the owner asks for "weekly SEO", or you edit the weekly-seo skill, extractors or the findings ledger.
-Verified: 2026-11-06 @ 57a98c6
-Covers: .claude/skills/weekly-seo/SKILL.md,.claude/skills/weekly-seo/references/*.md,.agents/skills/weekly-seo/SKILL.md,.agents/skills/weekly-seo/references/*.md,.claude/seo/*.py,.claude/seo/*.sh
+Verified: 2026-12-07 @ d8acb38
+Covers: .claude/skills/weekly-seo/SKILL.md,.claude/skills/weekly-seo/references/*.md,.claude/seo/*.py,.claude/seo/*.sh
 
 # Flow: weekly SEO run
 
-Entry: skill `.claude/skills/weekly-seo/SKILL.md` (Claude; Codex reads it via symlink `.codex/skills/weekly-seo`; a diverging copy sits in `.agents/skills/weekly-seo/`). Client switch: `SEO_CLIENT=codex` sets `$SEO`/`$SEOPY` to `~/.codex/skills/seo/{scripts,.venv}`, default Claude plugin + `~/.config/mosaic-seo/venv`; run Python as `$SEOPY`; drift cache `~/.cache/<claude-seo|codex-seo>/drift` follows `SEO_CLIENT` (override `SEO_CACHE_NAME`). Only loads in sessions opened in this repo. Design: `docs/superpowers/specs/2026-10-02-weekly-seo-v2-design.md`.
+Entry: Claude loads `.claude/skills/weekly-seo/SKILL.md` in sessions opened in this repo. `$SEO` points to the Claude SEO plugin scripts and `$SEOPY` to `~/.config/mosaic-seo/venv/bin/python3`. The drift cache defaults to `~/.cache/claude-seo/drift`. Set `SEO_CACHE_NAME` to override the cache name. Design: `docs/superpowers/specs/2026-10-02-weekly-seo-v2-design.md`.
 
 | Step | What | Tooling |
 |---|---|---|
 | a | Health gate | `.claude/seo/health-check.sh [--quiet]` (read-only, sources `~/.config/mosaic-seo/env`) |
 | b | Data pull | `.claude/seo/extract-all.sh [--fast] [gsc ga4 bing clarity gbp cwv lighthouse commoncrawl]` -> `seo-reports/<source>/` |
-| c | Audits | 15 audit agents (claude-seo:*; Codex runs native equivalents) per `references/audits.md` |
+| c | Audits | 15 `claude-seo` audit agents per `references/audits.md` |
 | b2 | Platform UI audit | removed 2026-11-06: no browser pass over platform UIs; only API data (b) feeds the report. MCP health notes: `references/mcp-health.md` |
 | d | Rank gaps | `query_discovery.py`, keywords reference |
 | e | Fix | scope lock: html, `styles/`, `components/`, `sitemap.xml`, `sitemap-images.xml`, `robots.txt`, `llms.txt`, SEO 301s, `seo-reports/` |

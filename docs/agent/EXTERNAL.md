@@ -1,5 +1,5 @@
 Read when: you need to know which outside account, console or document holds something. No secrets here.
-Verified: 2026-11-06 @ 57a98c6
+Verified: 2026-12-07 @ d8acb38
 Covers: -
 
 # External
@@ -14,5 +14,5 @@ Covers: -
 | Analytics/search | GA4, Clarity, Google Search Console, Bing Webmaster, Google Business Profile | property ids in `~/.config/mosaic-seo/env` |
 | Owner contact for guests | WhatsApp (number in `PRODUCT.md`) | |
 | Local-only notes | `.planning/` (git-ignored; Razorpay go-live checklist in `razorpay-live-readiness.md`), vendor/audit docs in `docs/*.md` (git-ignored, eZee API reference ~590 KB) | may be absent on other machines |
-| Shared agent memory | `~/.agents/memory/projects/-Users-naveen-Projects-hostel-Website/` | eZee rules, test creds location, weekly-seo progress |
+| Claude project memory | `~/.claude/projects/-home-naveen-kumar-Projects-hostel-Website/memory/` | eZee rules, test creds location, weekly-seo progress |
 Ticket tracker / owners / on-call: none known (COVERAGE).

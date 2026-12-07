@@ -1,5 +1,5 @@
 Read when: proposing a change that might contradict an earlier choice, or asking why something is the way it is.
-Verified: 2026-11-06 @ 57a98c6
+Verified: 2026-12-07 @ d8acb38
 Covers: -
 
 # Decisions
@@ -24,6 +24,7 @@ Covers: -
 | 2026-10-23 | Single `AGENTS.md`; `CLAUDE.md` is `@AGENTS.md`; `.claude/` holds the real skills, no `.agents/` folder | Consolidation (`a02ca7c`); opencli skill removed |
 | 2026-10-28 | weekly-seo skill is client-neutral: `SEO_CLIENT=codex` selects Codex SEO tools/venv (default Claude); drift cache follows `SEO_CLIENT` (`claude-seo` / `codex-seo`), override with `SEO_CACHE_NAME`, so baselines stay separate. `.agents/skills/` added as Codex-side skill copies (supersedes "no `.agents/` folder" above) | `docs/superpowers/plans/2026-10-28-codex-seo-weekly-run.md` |
 | - | Positioning copy stays as the SEO work set it | `PRODUCT.md` principle 5 |
+| 2026-12-07 | Retire the shared agent layer, use each client's own hooks, keep the only project skill copies in `.claude/skills/`, remove the Codex skill and agent directories, run weekly SEO on Claude after retiring Codex SEO, and keep project memory in Claude's project directory. | Owner-confirmed setup and index command `python3 ~/.claude/hooks/project_context_index.py docs/agent` |
 
 ## Open
 - WCAG AA as a formal requirement (undecided).

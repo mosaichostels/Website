@@ -129,7 +129,7 @@
 - [ ] **Step 1: Search the old wording:** `rg -n "charged in full" book-now.html PRODUCT.md docs/agent llms.txt`; every hit is replaced with the Global Constraints wording or confirmed historical.
 - [ ] **Step 2: Replace the copy** in the files above; keep the site's tone and the "72 hours" figures unchanged.
 - [ ] **Step 3: Update the docs:** `FLOWS/booking.md` chain (step 2 order and step 5 AddPayment posts `pay_now`), `DATA.md` keys `pay_option`, `pay_now`, `due_at_hotel`, STATUS entry with the deploy set from Global Constraints and "not deployed".
-- [ ] **Step 4: Run `python3 /Users/naveen/.agents/hooks/project_context_index.py docs/agent`, then `sh scripts/flow-test/run.sh` and `php api/lib/selftest.php`.** Expected: 0 failures, and the final `rg` from Step 1 shows no stale "charged in full" in site copy.
+- [ ] **Step 4: Run `python3 ~/.claude/hooks/project_context_index.py docs/agent`, then `sh scripts/flow-test/run.sh` and `php api/lib/selftest.php`.** Expected: 0 failures, and the final `rg` from Step 1 shows no stale "charged in full" in site copy.
 
 ---
 

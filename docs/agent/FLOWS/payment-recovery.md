@@ -1,6 +1,6 @@
 Read when: a guest paid but has no eZee reservation, an alert email arrived, or you change the cron sweep or order folders.
-Verified: 2026-11-06 @ 57a98c6
-Covers: api/reconcile-pending.php,api/lib/booking.php,api/lib/config.php,.claude/skills/reconcile-payment/SKILL.md,.agents/skills/reconcile-payment/SKILL.md
+Verified: 2026-12-07 @ d8acb38
+Covers: api/reconcile-pending.php,api/lib/booking.php,api/lib/config.php,.claude/skills/reconcile-payment/SKILL.md
 
 # Flow: paid order recovery (backstop)
 
@@ -22,10 +22,12 @@ ratelimit/*.json older than 1 h -> unlink
 Schedule: every 5 min on Hostinger per earlier notes; the hPanel cron entry itself was not seen (COVERAGE: unknown).
 
 ## Human recovery (order in `failed/`)
+Entry: the Claude skill `.claude/skills/reconcile-payment/SKILL.md` automates diagnosis.
+
 1. Read the alert mail ("PAID but booking NOT created", `ambiguous=yes|no`) and `bookings.log` lines for the order.
 2. `ambiguous=yes`: search eZee for an existing reservation first (guest email/dates). Only then book by hand.
 3. Book the guest in the eZee extranet or re-queue by moving `failed/<order>.json` back to `pending/` (cron then retries). Never re-queue before step 2. If the guest was booked manually, add the reservation number to the order record and keep the payment/reconciliation evidence with it.
-4. Skill `.claude/skills/reconcile-payment` automates the diagnosis. Live probe method: GOTCHAS "Live test method".
+4. Live probe method: GOTCHAS "Live test method".
 
 ## Order folders (`PENDING_ORDERS_DIR`) -> DATA.md
 Unreadable record -> parked at once, alert "PAID but order record unreadable", eZee not called.

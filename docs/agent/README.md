@@ -45,4 +45,4 @@ Never read `api/secrets.php`. Pushing/deploying needs the owner's approval.
 
 [COVERAGE.md](COVERAGE.md): 0 topics `unknown`. Full read of every doc is about 20.7k tokens (sum of `tokens_est` in `INDEX.json`); read only the table rows for your task.
 Other sources: `PRODUCT.md` (owner-confirmed facts), `DESIGN.md` (tokens), `.claude/skills/*/SKILL.md`, `.planning/` (local).
-After changing code, update the affected file and STATUS.md, then `python3 /Users/naveen/.agents/hooks/project_context_index.py docs/agent`.
+After changing code, update the affected file and STATUS.md, then `python3 ~/.claude/hooks/project_context_index.py docs/agent`.
