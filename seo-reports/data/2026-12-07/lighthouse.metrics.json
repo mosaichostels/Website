@@ -1,17 +1,15 @@
 {
-  "errors": [
-    "unlighthouse exit code 1"
-  ],
-  "fetched_at": "2026-12-07T13:12:05",
+  "errors": [],
+  "fetched_at": "2026-12-07T13:35:20",
   "findings": [],
   "metrics": {
     "drift_baselines": 49,
-    "failing_audits": 0,
-    "lh_accessibility": null,
-    "lh_best_practices": null,
-    "lh_performance": null,
-    "lh_seo": null,
-    "routes": 0
+    "failing_audits": 17,
+    "lh_accessibility": 0.9979,
+    "lh_best_practices": 0.9571,
+    "lh_performance": 0.7971,
+    "lh_seo": 1.0,
+    "routes": 24
   },
   "source": "lighthouse",
   "window": {

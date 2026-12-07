@@ -213,7 +213,7 @@
         "scripts/deploy.sh",
         ".claude/hooks/*"
       ],
-      "tokens_est": 2609
+      "tokens_est": 2614
     },
     {
       "file": "INTEGRATIONS.md",
@@ -305,7 +305,7 @@
       "read_when": "starting ANY task (current state, recent work, open items).",
       "verified_commit": "2026-11-19 @ 7be47e1",
       "covers": [],
-      "tokens_est": 7918
+      "tokens_est": 8057
     },
     {
       "file": "STRUCTURE.md",

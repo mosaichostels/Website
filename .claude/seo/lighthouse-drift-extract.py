@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Unlighthouse lab sweep + claude-seo drift comparison, in one durable bundle.
+"""Lighthouse lab sweep (PSI API) + claude-seo drift comparison, in one durable bundle.
+
+Since 2026-12-07 the sweep runs Lighthouse through the PageSpeed Insights API, not
+local Unlighthouse: Hostinger's CDN serves a JS challenge (HTTP 403) to local
+Lighthouse. The bundle keeps the "unlighthouse" key and result shape so
+normalize.py and older bundles stay comparable. The notes below on what Lighthouse
+lab data can and cannot tell you still apply.
 
     source ~/.config/mosaic-seo/env
     ~/.config/mosaic-seo/venv/bin/python3 .claude/seo/lighthouse-drift-extract.py [--key-pages]
@@ -57,11 +63,12 @@ import json
 import os
 import pathlib
 import re
-import shutil
 import subprocess
 import sqlite3
 import sys
-import tempfile
+import time
+import urllib.parse
+import urllib.request
 
 SITE = os.environ.get("SITE_URL") or sys.exit("SITE_URL not set — source ~/.config/mosaic-seo/env")
 KEY_PAGES = ["/", "/book-now", "/blog/"]
@@ -108,67 +115,95 @@ def kib(display_value):
     return round(float(m.group(1)) * {"KiB": 1024, "MiB": 1048576, "bytes": 1}[m.group(2)])
 
 
-def sweep():
-    """Run unlighthouse-ci into a temp dir, harvest the per-page LHRs, bin the dir."""
-    out = tempfile.mkdtemp(prefix="unlighthouse-")
-    cmd = ["unlighthouse-ci", "--site", SITE, "--output-path", out,
-           "--reporter", "jsonExpanded", "--no-cache"]
-    if args.key_pages:
-        cmd += ["--urls", ",".join(KEY_PAGES)]
-    print(f"  $ {' '.join(cmd[:4])} ...  (several minutes, do not interrupt)")
-    try:
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=SWEEP_TIMEOUT)
-        # unlighthouse-ci exits 1 when a score budget fails; we set no budget,
-        # so a non-zero exit alongside a written ci-result.json is still usable.
-        ci = pathlib.Path(out) / "ci-result.json"
-        result = {"exit_code": p.returncode}
-        if not ci.exists():
-            result["error"] = (p.stderr or p.stdout)[-2000:]
-            return result
-        result.update(json.loads(ci.read_text()))
+PSI = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed"
+CATS_Q = "".join(f"&category={c}" for c in ("PERFORMANCE", "ACCESSIBILITY", "BEST_PRACTICES", "SEO"))
 
-        # Per-page detail. Unlighthouse keeps a full lighthouse.json per route
-        # under the output dir; nothing else exposes the audit-level savings.
-        result["audits"] = {}
-        for lhr_path in sorted(pathlib.Path(out).rglob("lighthouse.json")):
+
+def failing_audits(lhr):
+    """Every failing, actionable audit of one Lighthouse report, with its savings."""
+    # The scored metric audits (LCP, TTI, SI...) are reported in the metrics
+    # block already; leaving them in the audit list buries the dozen audits
+    # you can actually act on.
+    metric_ids = {ref["id"] for cat in (lhr.get("categories") or {}).values()
+                  for ref in cat.get("auditRefs", [])
+                  if ref.get("group") in ("metrics", "hidden")}
+    failing = {}
+    for aid, a in (lhr.get("audits") or {}).items():
+        score = a.get("score")
+        if score is None or score >= 1 or aid in metric_ids:
+            continue          # passing, informative, notApplicable or a metric
+        det = a.get("details") or {}
+        msav = a.get("metricSavings") or {}
+        failing[aid] = {
+            "title": a.get("title"),
+            "score": score,
+            "displayValue": a.get("displayValue"),
+            # Lighthouse 13 dropped overallSavings* from the new *-insight
+            # audits and only reports per-metric ms there, with the byte
+            # figure left in the displayValue string.
+            "savings_ms": det.get("overallSavingsMs")
+                          or max([v for v in msav.values() if v] or [0]) or None,
+            "savings_bytes": det.get("overallSavingsBytes") or kib(a.get("displayValue")),
+            "metric_savings": msav,
+            "items": len(det.get("items") or []),
+        }
+    return failing
+
+
+def sweep():
+    """Lighthouse via the PSI API, one mobile run per URL, in Unlighthouse's result shape.
+
+    Unlighthouse's local Chrome gets HTTP 403 from Hostinger's CDN bot challenge
+    (2026-12-07), while PSI runs from Google and passes, so the sweep uses PSI."""
+    key = os.environ.get("GOOGLE_API_KEY")
+    if not key:
+        return {"exit_code": 1, "error": "GOOGLE_API_KEY not set — source ~/.config/mosaic-seo/env"}
+    site = SITE.rstrip("/")
+    urls = ([site + p for p in KEY_PAGES] if args.key_pages else
+            re.findall(r"<loc>([^<]+)</loc>", (ROOT / "sitemap.xml").read_text()))
+    print(f"  PSI mobile x {len(urls)} URLs (about 20 s each)")
+    result = {"source": "psi", "exit_code": 0, "routes": [], "audits": {}, "errors": {}}
+    metrics = {}
+    for i, u in enumerate(urls, 1):
+        lhr = err = None
+        for attempt in range(2):          # PSI fails transiently now and then
             try:
-                lhr = json.loads(lhr_path.read_text())
-            except (json.JSONDecodeError, OSError):
-                continue
-            url = lhr.get("finalDisplayedUrl") or lhr.get("requestedUrl") or str(lhr_path)
-            result.setdefault("lighthouse_version", lhr.get("lighthouseVersion"))
-            # The scored metric audits (LCP, TTI, SI...) are reported in the
-            # metrics block already; leaving them in the audit list buries the
-            # dozen audits you can actually act on.
-            metric_ids = {ref["id"] for cat in (lhr.get("categories") or {}).values()
-                          for ref in cat.get("auditRefs", [])
-                          if ref.get("group") in ("metrics", "hidden")}
-            failing = {}
-            for aid, a in (lhr.get("audits") or {}).items():
-                score = a.get("score")
-                if score is None or score >= 1 or aid in metric_ids:
-                    continue          # passing, informative, notApplicable or a metric
-                det = a.get("details") or {}
-                msav = a.get("metricSavings") or {}
-                failing[aid] = {
-                    "title": a.get("title"),
-                    "score": score,
-                    "displayValue": a.get("displayValue"),
-                    # Lighthouse 13 dropped overallSavings* from the new
-                    # *-insight audits and only reports per-metric ms there,
-                    # with the byte figure left in the displayValue string.
-                    "savings_ms": det.get("overallSavingsMs")
-                                  or max([v for v in msav.values() if v] or [0]) or None,
-                    "savings_bytes": det.get("overallSavingsBytes") or kib(a.get("displayValue")),
-                    "metric_savings": msav,
-                    "items": len(det.get("items") or []),
-                }
-            result["audits"][url] = failing
-        return result
-    except subprocess.TimeoutExpired:
-        return {"error": f"unlighthouse-ci exceeded {SWEEP_TIMEOUT}s"}
-    finally:
-        shutil.rmtree(out, ignore_errors=True)
+                q = urllib.parse.quote(u, safe="")
+                with urllib.request.urlopen(f"{PSI}?url={q}&strategy=mobile{CATS_Q}&key={key}",
+                                            timeout=180) as r:
+                    lhr = json.load(r).get("lighthouseResult") or {}
+                err = lhr.get("runtimeError", {}).get("code")
+                if not err:
+                    break
+            except Exception as e:        # noqa: BLE001 — message never carries the key
+                err = f"{type(e).__name__}: {getattr(e, 'code', '')}"
+            time.sleep(5)
+        path = u[len(site):] or "/"
+        if err or not lhr:
+            result["errors"][path] = err
+            print(f"  [{i}/{len(urls)}] FAILED {err}  {path}")
+            continue
+        result.setdefault("lighthouse_version", lhr.get("lighthouseVersion"))
+        cats = {k: {"score": v.get("score")} for k, v in (lhr.get("categories") or {}).items()}
+        result["routes"].append({"path": path, "categories": cats})
+        for mid in ("first-contentful-paint", "largest-contentful-paint", "total-blocking-time",
+                    "cumulative-layout-shift", "speed-index", "interactive"):
+            v = (lhr.get("audits") or {}).get(mid, {}).get("numericValue")
+            if v is not None:
+                metrics.setdefault(mid, []).append(v)
+        result["audits"][lhr.get("finalDisplayedUrl") or u] = failing_audits(lhr)
+        print(f"  [{i}/{len(urls)}] " + " ".join(
+            f"{k[:4]}={round((c['score'] or 0) * 100)}" for k, c in cats.items()) + f"  {path}")
+    avg = lambda xs: round(sum(xs) / len(xs), 4) if xs else None
+    result["summary"] = {
+        "categories": {k: {"averageScore": avg([r["categories"][k]["score"] for r in result["routes"]
+                                                if r["categories"].get(k, {}).get("score") is not None])}
+                       for k in ("performance", "accessibility", "best-practices", "seo")},
+        "metrics": {k: {"averageNumericValue": avg(v)} for k, v in metrics.items()}}
+    if not result["routes"]:
+        result["exit_code"] = 1
+        result["error"] = f"every PSI call failed: {result['errors']}"
+    return result
 
 
 bundle["unlighthouse"] = {} if args.skip_sweep else sweep()

@@ -3556,13 +3556,13 @@
       "id": "F-0139",
       "impact": 3,
       "measured": null,
-      "note": "check confirmed the defect",
+      "note": "live page no longer shows the defect",
       "priority": 3.0,
       "sources": [
         "seo-content,seo-geo"
       ],
-      "status": "fixed",
-      "updated": "2026-11-26"
+      "status": "deployed",
+      "updated": "2026-12-07"
     },
     {
       "baseline": {
@@ -3586,7 +3586,7 @@
       "id": "F-0140",
       "impact": 2,
       "measured": null,
-      "note": "check confirmed the defect",
+      "note": "defect still on the live page: fix not deployed yet",
       "priority": 1.8,
       "sources": [
         "seo-content,seo-geo"
@@ -3616,13 +3616,13 @@
       "id": "F-0141",
       "impact": 2,
       "measured": null,
-      "note": "check confirmed the defect",
+      "note": "live page no longer shows the defect",
       "priority": 1.8,
       "sources": [
         "seo-geo"
       ],
-      "status": "fixed",
-      "updated": "2026-11-26"
+      "status": "deployed",
+      "updated": "2026-12-07"
     },
     {
       "baseline": {
@@ -3646,13 +3646,13 @@
       "id": "F-0142",
       "impact": 2,
       "measured": null,
-      "note": "check confirmed the defect",
+      "note": "live page no longer shows the defect",
       "priority": 1.8,
       "sources": [
         "seo-local,seo-schema,seo-content"
       ],
-      "status": "fixed",
-      "updated": "2026-11-26"
+      "status": "deployed",
+      "updated": "2026-12-07"
     },
     {
       "baseline": {
@@ -3676,13 +3676,13 @@
       "id": "F-0143",
       "impact": 2,
       "measured": null,
-      "note": "check confirmed the defect",
+      "note": "live page no longer shows the defect",
       "priority": 1.4,
       "sources": [
         "seo-cluster,seo-flow"
       ],
-      "status": "fixed",
-      "updated": "2026-11-26"
+      "status": "deployed",
+      "updated": "2026-12-07"
     },
     {
       "baseline": null,
@@ -3732,13 +3732,13 @@
       "id": "F-0145",
       "impact": 1,
       "measured": null,
-      "note": "check confirmed the defect",
+      "note": "live page no longer shows the defect",
       "priority": 0.9,
       "sources": [
         "seo-content"
       ],
-      "status": "fixed",
-      "updated": "2026-11-26"
+      "status": "deployed",
+      "updated": "2026-12-07"
     },
     {
       "baseline": null,
@@ -3808,12 +3808,12 @@
       "id": "F-0148",
       "impact": 4,
       "measured": null,
-      "note": "check confirmed the defect",
+      "note": "live page no longer shows the defect",
       "priority": 4.0,
       "sources": [
         "seo-google,seo-cluster"
       ],
-      "status": "fixed",
+      "status": "deployed",
       "updated": "2026-12-07"
     },
     {
@@ -3838,12 +3838,12 @@
       "id": "F-0149",
       "impact": 3,
       "measured": null,
-      "note": "check confirmed the defect",
+      "note": "live page no longer shows the defect",
       "priority": 2.7,
       "sources": [
         "seo-cluster"
       ],
-      "status": "fixed",
+      "status": "deployed",
       "updated": "2026-12-07"
     },
     {
@@ -3868,12 +3868,12 @@
       "id": "F-0150",
       "impact": 1,
       "measured": null,
-      "note": "check confirmed the defect",
+      "note": "live page no longer shows the defect",
       "priority": 0.8,
       "sources": [
         "seo-content"
       ],
-      "status": "fixed",
+      "status": "deployed",
       "updated": "2026-12-07"
     },
     {

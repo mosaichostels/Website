@@ -42,8 +42,8 @@
       "status": "done"
     },
     "extract:lighthouse": {
-      "reason": "unlighthouse exit code 1",
-      "status": "blocked"
+      "reason": "",
+      "status": "done"
     },
     "keyword-demand": {
       "reason": "8 clusters from the 90d GSC bundle (mosaic-gsc MCP did not connect); Bing cross-check run for aarti/Dev Deepawali seeds",
