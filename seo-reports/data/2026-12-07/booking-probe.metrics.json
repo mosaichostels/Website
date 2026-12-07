@@ -1,0 +1,17 @@
+{
+  "errors": [],
+  "fetched_at": "2026-12-07T07:32:59.558543+00:00",
+  "findings": [],
+  "metrics": {
+    "availability_latency_ms": 2514,
+    "availability_status": 200,
+    "booking_latency_ms": 193,
+    "booking_status": 200
+  },
+  "source": "booking-probe",
+  "window": {
+    "days": 1,
+    "end": "2026-12-07",
+    "start": "2026-12-07"
+  }
+}

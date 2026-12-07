@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-07",
+  "items": {
+    "ai-visibility": {
+      "reason": "ai-visibility.sh run 2026-12-07: 11/13 agents 200; Googlebot 403 (known spoofed-UA filter), Amazonbot 403 (new)",
+      "status": "done"
+    },
+    "audits:claude-seo-14": {
+      "reason": "15/15 agents reported; seo-visual via plain Playwright fallback (plugin capture script fails to launch Chromium on Ubuntu 26.04)",
+      "status": "done"
+    },
+    "extract:bing": {
+      "reason": "1 informational note(s)",
+      "status": "done"
+    },
+    "extract:booking-probe": {
+      "reason": "",
+      "status": "done"
+    },
+    "extract:clarity": {
+      "reason": "",
+      "status": "done"
+    },
+    "extract:commoncrawl": {
+      "reason": "CC-MAIN-2026-47: HTTP 504 <html> <head><title>504 Gateway Time-out</title></h; CC-MAIN-2026-34: HTTP 504 <html> <head><title>504 Gateway Time-out</title></h; CC-MAIN-2026-30: HTTP 400 Error: ('Connection aborted.', RemoteDisconnected('; CC-MAIN-2026-25: HTTP 502 <html> <head><title>502 Bad Gateway</",
+      "status": "blocked"
+    },
+    "extract:cwv": {
+      "reason": "",
+      "status": "done"
+    },
+    "extract:ga4": {
+      "reason": "",
+      "status": "done"
+    },
+    "extract:gbp": {
+      "reason": "",
+      "status": "done"
+    },
+    "extract:gsc": {
+      "reason": "",
+      "status": "done"
+    },
+    "extract:lighthouse": {
+      "reason": "unlighthouse exit code 1",
+      "status": "blocked"
+    },
+    "keyword-demand": {
+      "reason": "8 clusters from the 90d GSC bundle (mosaic-gsc MCP did not connect); Bing cross-check run for aarti/Dev Deepawali seeds",
+      "status": "done"
+    },
+    "query-discovery": {
+      "reason": "",
+      "status": "done"
+    }
+  }
+}

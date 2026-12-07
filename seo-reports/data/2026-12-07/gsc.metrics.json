@@ -1,0 +1,24 @@
+{
+  "errors": [],
+  "fetched_at": "2026-12-07T12:46:08",
+  "findings": [],
+  "metrics": {
+    "clicks": 94,
+    "ctr": 0.006896551724137931,
+    "impressions": 13630,
+    "nonbrand_clicks_90d": 15,
+    "nonbrand_impressions_90d": 10458,
+    "position": 7.271900220102714,
+    "queries_90d": 899,
+    "sitemap_errors": 0,
+    "sitemap_warnings": 0,
+    "urls_indexed": 23,
+    "urls_inspected": 30
+  },
+  "source": "gsc",
+  "window": {
+    "days": 28,
+    "end": "2026-12-04",
+    "start": "2026-11-07"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "errors": [
+    "CC-MAIN-2026-47: HTTP 504 <html> <head><title>504 Gateway Time-out</title></h",
+    "CC-MAIN-2026-34: HTTP 504 <html> <head><title>504 Gateway Time-out</title></h",
+    "CC-MAIN-2026-30: HTTP 400 Error: ('Connection aborted.', RemoteDisconnected('",
+    "CC-MAIN-2026-25: HTTP 502 <html> <head><title>502 Bad Gateway</title></head> ",
+    "CC-MAIN-2026-21: HTTP 502 <html> <head><title>502 Bad Gateway</title></head> ",
+    "CC-MAIN-2026-04: HTTP 504 <html> <head><title>504 Gateway Time-out</title></h",
+    "CC-MAIN-2025-51: HTTP 504 <html> <head><title>504 Gateway Time-out</title></h"
+  ],
+  "fetched_at": "2026-12-07T12:43:35",
+  "findings": [],
+  "metrics": {
+    "captures_total": 0,
+    "ccbot_urls_checked": 4,
+    "ccbot_urls_ok": 4,
+    "crawls_checked": 12,
+    "crawls_errored": 7
+  },
+  "source": "commoncrawl",
+  "window": {
+    "days": 1,
+    "end": "2026-12-07",
+    "start": "2026-12-07"
+  }
+}

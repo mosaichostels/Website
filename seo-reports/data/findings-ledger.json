@@ -3785,7 +3785,177 @@
       ],
       "status": "verified",
       "updated": "2026-11-26"
+    },
+    {
+      "baseline": {
+        "date": "2026-12-07",
+        "metric": "gsc.urls_indexed",
+        "value": 23
+      },
+      "check": {
+        "defect_if": "absent",
+        "live_url": "https://www.mosaichostels.com/blog/varanasi-solo-female-travelers-safety-travel-guide/",
+        "pattern": ">Choosing the right accommodation</a>",
+        "target": "blog/varanasi-solo-female-travelers-safety-travel-guide/index.html",
+        "where": "local"
+      },
+      "claim": "Solo female safety post is 'Crawled - currently not indexed' in GSC and its body has no in-text links to other posts (all 8 sit in Read Next)",
+      "commit": "0bdf365",
+      "confidence": 1.0,
+      "created": "2026-12-07",
+      "effort": 1,
+      "evidence": "GSC URL Inspection 2026-12-07 coverageState Crawled - currently not indexed (was indexed 2026-11-26); body lines 95-121 link only to / and tel:",
+      "id": "F-0148",
+      "impact": 4,
+      "measured": null,
+      "note": "check confirmed the defect",
+      "priority": 4.0,
+      "sources": [
+        "seo-google,seo-cluster"
+      ],
+      "status": "fixed",
+      "updated": "2026-12-07"
+    },
+    {
+      "baseline": {
+        "date": "2026-12-07",
+        "metric": "gsc.clicks",
+        "value": 94
+      },
+      "check": {
+        "defect_if": "present",
+        "live_url": "https://www.mosaichostels.com/blog/things-to-do-varanasi-local-guide/",
+        "pattern": "10-minute walk away",
+        "target": "blog/things-to-do-varanasi-local-guide/index.html",
+        "where": "local"
+      },
+      "claim": "Things-to-do says Dashashwamedh is 'just a 10-minute walk' from Assi Ghat (site elsewhere: about 3 km, 15-20 min by auto) and spells it Dashaswamedh 3 times",
+      "commit": "0bdf365",
+      "confidence": 0.9,
+      "created": "2026-12-07",
+      "effort": 1,
+      "evidence": "things-to-do line 94 vs assi-ghat guide lines 93/101 (3 km) and ganga-aarti line 105 (15-20 min by auto)",
+      "id": "F-0149",
+      "impact": 3,
+      "measured": null,
+      "note": "check confirmed the defect",
+      "priority": 2.7,
+      "sources": [
+        "seo-cluster"
+      ],
+      "status": "fixed",
+      "updated": "2026-12-07"
+    },
+    {
+      "baseline": {
+        "date": "2026-12-07",
+        "metric": "gsc.impressions",
+        "value": 13630
+      },
+      "check": {
+        "defect_if": "present",
+        "live_url": "https://www.mosaichostels.com/",
+        "pattern": "alt=\"Experience\"",
+        "target": "index.html",
+        "where": "local"
+      },
+      "claim": "Generic image alt text: homepage experience photo alt=\"Experience\", gallery fire-pit photo alt=\"Wandering Souls\"",
+      "commit": "0bdf365",
+      "confidence": 0.8,
+      "created": "2026-12-07",
+      "effort": 1,
+      "evidence": "index.html:332 IMG_1357.jpg; gallery.html:398 IMG_1316.jpg",
+      "id": "F-0150",
+      "impact": 1,
+      "measured": null,
+      "note": "check confirmed the defect",
+      "priority": 0.8,
+      "sources": [
+        "seo-content"
+      ],
+      "status": "fixed",
+      "updated": "2026-12-07"
+    },
+    {
+      "baseline": null,
+      "check": null,
+      "claim": "Clean-URL duplicates: /book-now.html, /gallery.html, /contact.html, /privacy.html, /blog/index.html, /blog return 200 instead of 301",
+      "commit": null,
+      "confidence": 0.85,
+      "created": "2026-12-07",
+      "effort": 1,
+      "evidence": "agent claim 2026-12-07",
+      "id": "F-0151",
+      "impact": 2,
+      "measured": null,
+      "note": "Live 2026-12-07: /about.html, /contact.html, /book-now.html, /blog/index.html and /blog all answer 301 to the clean URL (.htaccess lines 174-190)",
+      "priority": 1.7,
+      "sources": [
+        "seo-technical"
+      ],
+      "status": "rejected",
+      "updated": "2026-12-07"
+    },
+    {
+      "baseline": null,
+      "check": null,
+      "claim": "GBP website link carries ?utm_source=google&utm_medium=organic&utm_campaign=gbp; that URL shows in GSC with 16 clicks / 839 impressions, splitting homepage reporting",
+      "commit": null,
+      "confidence": 0.7,
+      "created": "2026-12-07",
+      "effort": 1,
+      "evidence": "GSC search analytics 28d to 2026-12-04; URL Inspection says URL is unknown to Google (canonical /)",
+      "id": "F-0152",
+      "impact": 2,
+      "measured": null,
+      "note": "GSC search analytics row confirmed by seo-google agent; fixing means editing the GBP website link (owner action, MCP write)",
+      "priority": 1.4,
+      "sources": [
+        "seo-google"
+      ],
+      "status": "verified",
+      "updated": "2026-12-07"
+    },
+    {
+      "baseline": null,
+      "check": null,
+      "claim": "Assi Ghat guide title targets Dashashwamedh and station distance, which the vs post and the transfer guide also target (title cannibalisation)",
+      "commit": null,
+      "confidence": 0.6,
+      "created": "2026-12-07",
+      "effort": 1,
+      "evidence": "guide title 'Assi Ghat Varanasi: 3 km from Dashashwamedh, 5 km from Station'; transfer guide pos 1-2 for station queries per keywords.md",
+      "id": "F-0153",
+      "impact": 4,
+      "measured": null,
+      "note": "Read guide <title>; keyword overlap confirmed. Title rewrite is an owner copy decision (same as F-0128)",
+      "priority": 2.4,
+      "sources": [
+        "seo-cluster,seo-sxo"
+      ],
+      "status": "verified",
+      "updated": "2026-12-07"
+    },
+    {
+      "baseline": null,
+      "check": null,
+      "claim": "Ganga Aarti post's 'What Time Is the Ganga Aarti?' section gives no clock time",
+      "commit": null,
+      "confidence": 0.7,
+      "created": "2026-12-07",
+      "effort": 1,
+      "evidence": "section says only 'timed around sunset'; post is 559 words",
+      "id": "F-0154",
+      "impact": 3,
+      "measured": null,
+      "note": "Section text read; adding times is a new factual claim needing a verified source, so deferred",
+      "priority": 2.1,
+      "sources": [
+        "seo-content"
+      ],
+      "status": "verified",
+      "updated": "2026-12-07"
     }
   ],
-  "next_id": 148
+  "next_id": 155
 }

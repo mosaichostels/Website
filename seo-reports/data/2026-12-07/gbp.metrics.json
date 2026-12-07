@@ -1,0 +1,22 @@
+{
+  "errors": [],
+  "fetched_at": "2026-12-07T13:00:46",
+  "findings": [],
+  "metrics": {
+    "bookings": 0,
+    "call_clicks": 120,
+    "direction_requests": 309,
+    "impressions_maps": 4590,
+    "impressions_search": 7235,
+    "rating_avg": 4.599999904632568,
+    "reviews_total": 107,
+    "reviews_unanswered": 16,
+    "website_clicks": 29
+  },
+  "source": "gbp",
+  "window": {
+    "days": 28,
+    "end": "2026-12-04",
+    "start": "2026-11-07"
+  }
+}

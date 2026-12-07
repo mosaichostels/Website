@@ -1,0 +1,19 @@
+{
+  "errors": [],
+  "fetched_at": "2026-12-07T12:50:17",
+  "findings": [],
+  "metrics": {
+    "ai_assistant_sessions_90d": 314,
+    "engagement_rate": 0.6997167138810199,
+    "key_events": 4,
+    "organic_sessions_90d": 448,
+    "sessions": 706,
+    "user_days": 602
+  },
+  "source": "ga4",
+  "window": {
+    "days": 28,
+    "end": "2026-12-05",
+    "start": "2026-11-08"
+  }
+}
