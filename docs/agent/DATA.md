@@ -1,5 +1,5 @@
 Read when: touching order files, rate-limit state, SEO ledger/report data, or asking "where is X stored" (there is no database).
-Verified: 2026-11-06 @ 57a98c6
+Verified: 2026-12-07 @ c60be3a
 Covers: api/lib/config.php,api/lib/booking.php,api/create-order.php,api/cancel-booking.php,api/reconcile-pending.php,seo-reports/data/*
 
 # Data
@@ -31,4 +31,4 @@ PII: names, email, phone live in these files and in eZee. Treat as personal data
 Prices/availability/reservations/payments posted: eZee. Money movement and refunds: Razorpay. Neither is mirrored locally except the order records above.
 
 ## SEO data (in git unless ignored)
-`seo-reports/data/findings-ledger.json` (`findings[]`, `next_id`; last finding F-0134 as of 2026-11-19), `seo-reports/data/<date>/` snapshots (`<source>.metrics.json` per extractor, written by `extract-all.sh`; 2026-11-19 pull committed in 332080a), `seo-reports/<date>.md` reports. Source pulls `seo-reports/{gsc,ga4,bing,clarity,gbp,cwv,lighthouse,commoncrawl}/*.json` are git-ignored except older tracked files; `.cache/` and `runs/*/` ignored. Drift baselines for Codex: `~/.cache/codex-seo/drift` (outside repo).
+`seo-reports/data/findings-ledger.json` (`findings[]`, `next_id`; last finding F-0154 as of 2026-12-07), `seo-reports/data/<date>/` snapshots (`<source>.metrics.json` per extractor, written by `extract-all.sh`; 2026-12-07 pull committed in 03e2a96), `seo-reports/<date>.md` reports. Source pulls `seo-reports/{gsc,ga4,bing,clarity,gbp,cwv,lighthouse,commoncrawl}/*.json` are git-ignored except older tracked files; `.cache/` and `runs/*/` ignored. Drift baselines for Codex: `~/.cache/codex-seo/drift` (outside repo).
