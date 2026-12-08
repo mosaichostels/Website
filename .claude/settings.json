@@ -53,7 +53,41 @@
       "mcp__mosaic-gbp__create_place_action_link",
       "mcp__mosaic-gbp__update_place_action_link",
       "mcp__mosaic-gbp__delete_place_action_link",
-      "mcp__mosaic-gbp__delete_review_reply"
+      "mcp__mosaic-gbp__delete_review_reply",
+      "mcp__mosaic-gsc__add_site",
+      "mcp__mosaic-gsc__delete_site",
+      "mcp__mosaic-gsc__delete_sitemap",
+      "mcp__mosaic-gsc__manage_sitemaps",
+      "mcp__mosaic-bing__add_site",
+      "mcp__mosaic-bing__verify_site",
+      "mcp__mosaic-bing__remove_site",
+      "mcp__mosaic-bing__remove_sitemap",
+      "mcp__mosaic-bing__add_blocked_url",
+      "mcp__mosaic-bing__remove_blocked_url",
+      "mcp__mosaic-bing__add_connected_page",
+      "mcp__mosaic-bing__add_deep_link_block",
+      "mcp__mosaic-bing__remove_deep_link_block",
+      "mcp__mosaic-bing__add_query_parameter",
+      "mcp__mosaic-bing__remove_query_parameter",
+      "mcp__mosaic-bing__enable_disable_query_parameter",
+      "mcp__mosaic-bing__add_site_roles",
+      "mcp__mosaic-bing__remove_site_role",
+      "mcp__mosaic-bing__update_crawl_settings",
+      "mcp__mosaic-bing__add_country_region_settings",
+      "mcp__mosaic-bing__remove_country_region_settings",
+      "mcp__mosaic-bing__add_page_preview_block",
+      "mcp__mosaic-bing__remove_page_preview_block",
+      "mcp__mosaic-bing__remove_feed",
+      "mcp__mosaic-bing__submit_site_move"
+    ],
+    "ask": [
+      "mcp__mosaic-gsc__submit_sitemap",
+      "mcp__mosaic-gsc__reauthenticate",
+      "mcp__mosaic-bing__submit_url",
+      "mcp__mosaic-bing__submit_url_batch",
+      "mcp__mosaic-bing__submit_sitemap",
+      "mcp__mosaic-bing__submit_content",
+      "mcp__mosaic-bing__fetch_url"
     ]
   }
 }
