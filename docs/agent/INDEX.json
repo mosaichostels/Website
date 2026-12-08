@@ -297,7 +297,7 @@
       "read_when": "starting ANY task (current state, recent work, open items).",
       "verified_commit": "2026-12-07 @ d8acb38",
       "covers": [],
-      "tokens_est": 8491
+      "tokens_est": 8520
     },
     {
       "file": "STRUCTURE.md",
