@@ -778,7 +778,8 @@
               badge: 'Booking Confirmed',
               title: 'You\'re All Set',
               bodyHtml: `Reservation <strong>#${escapeHtml(result.reservation_no)}</strong> is confirmed. A confirmation has been sent to your email. `
-                + `Questions? <a href="https://wa.me/919125492225" target="_blank">WhatsApp us</a>.`,
+                + `Questions? <a href="https://wa.me/919125492225" target="_blank">WhatsApp us</a>.`
+                + ` Please note: we never ask for an OTP, card PIN or bank password. If any message asks you to pay or "verify" this booking, check with us on +91 91254 92225 first.`,
             });
             // The booking is done. Drop the selection so pressing Back can't
             // walk into the guest form and pay for it a second time — the
@@ -809,7 +810,8 @@
           pending: true,
           title: 'Payment Received',
           bodyHtml: `Your payment went through but we couldn't auto-confirm the reservation. Our team will confirm it shortly. `
-            + `For immediate help, <a href="https://wa.me/919125492225?text=${encodeURIComponent('Hi, I just paid for a booking (order ' + response.razorpay_order_id + ') and need help confirming it.')}" target="_blank">message us on WhatsApp</a>.`,
+            + `For immediate help, <a href="https://wa.me/919125492225?text=${encodeURIComponent('Hi, I just paid for a booking (order ' + response.razorpay_order_id + ') and need help confirming it.')}" target="_blank">message us on WhatsApp</a>.`
+            + ` We will never ask you to pay again for this order. If a message asks you to, check with us on +91 91254 92225 first.`,
         });
         return;
       }

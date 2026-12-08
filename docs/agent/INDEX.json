@@ -297,7 +297,7 @@
       "read_when": "starting ANY task (current state, recent work, open items).",
       "verified_commit": "2026-12-07 @ d8acb38",
       "covers": [],
-      "tokens_est": 8314
+      "tokens_est": 8491
     },
     {
       "file": "STRUCTURE.md",
@@ -324,7 +324,7 @@
         ".claude/seo/tests/*",
         ".claude/seo/verify.sh"
       ],
-      "tokens_est": 885
+      "tokens_est": 900
     }
   ],
   "nested": []
