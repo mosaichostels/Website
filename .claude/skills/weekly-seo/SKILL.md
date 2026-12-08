@@ -84,7 +84,7 @@ aborts the sweep: check the summary for `FAILED:`, rerun a failed or missing
 extractor, and record the cause if it still fails. Skip any source whose platform
 is DOWN. Never hand-roll API calls: the extractors encode quota limits and
 freshness lags. For ad-hoc questions the MCP servers `mosaic-gsc`, `mosaic-ga4`, `mosaic-clarity` and
-`mosaic-bing` are registered; the extractors stay the weekly source of record. Work solo unless the owner asks for pairing; then use `agent-pair`.
+`mosaic-bing` are registered; the extractors stay the weekly source of record. Work solo unless the owner asks for a second opinion; then use `/codex:review`.
 
 ## (c) Audits
 Three groups, all required:

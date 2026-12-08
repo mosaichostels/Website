@@ -113,7 +113,7 @@
       "read_when": "you need to know which outside account, console or document holds something. No secrets here.",
       "verified_commit": "2026-12-07 @ d8acb38",
       "covers": [],
-      "tokens_est": 340
+      "tokens_est": 331
     },
     {
       "file": "FLOWS/booking.md",
@@ -205,7 +205,7 @@
         ".htaccess",
         "scripts/deploy.sh"
       ],
-      "tokens_est": 2501
+      "tokens_est": 2531
     },
     {
       "file": "INTEGRATIONS.md",
@@ -297,7 +297,7 @@
       "read_when": "starting ANY task (current state, recent work, open items).",
       "verified_commit": "2026-12-07 @ d8acb38",
       "covers": [],
-      "tokens_est": 8220
+      "tokens_est": 8314
     },
     {
       "file": "STRUCTURE.md",

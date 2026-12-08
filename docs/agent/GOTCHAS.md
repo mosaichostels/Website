@@ -51,7 +51,7 @@ Covers: api/lib/*.php,api/*.php,.htaccess,scripts/deploy.sh
 ## Agent config layout
 - Project skills live in `.claude/skills/` and run on Claude. `.claude/settings.local.json` is machine-local, git-ignored and should stay a regular file.
 - Claude still uses `.claude/settings.json` to call `~/.claude/hooks/project_sync.py`. Codex uses the managed machine-wide `/etc/codex/hooks.json` to call `~/.codex/hooks/project_sync.py` `pre/post` with rules selected by repo name. See ENVIRONMENT for matchers.
-- `AGENTS.md` is the single instruction file; `CLAUDE.md` is `@AGENTS.md`. `AGENTS.md` also says "follow `~/.codex/AGENTS.md`", the global rules file.
+- `AGENTS.md` is the single instruction file; `CLAUDE.md` is `@AGENTS.md`. Global rules are separate: Claude (lead) follows `~/.claude/CLAUDE.md`, Codex (worker, via the `codex:codex-rescue` plugin) follows `~/.codex/AGENTS.md`; `AGENTS.md` names both and shares neither.
 
 - `book-now.js:378` (`setQty`) caps a room quantity at `room.available`; past the cap it shows "Only N rooms left" (line 383).
 - Drift baselines: the plugin hardcodes `~/.cache/claude-seo/drift`, which cleanups wipe. Already mitigated: it is a symlink to `~/.local/share/mosaic-seo/drift`, set up by `.claude/seo/lighthouse-drift-extract.py:72`. If a symlink is missing, recreate it before running or baselines are lost.
