@@ -321,6 +321,9 @@
       <image:loc>https://www.mosaichostels.com/images/IMG-20251228-WA0137.jpg</image:loc>
       <image:caption>Assi Ghat, Varanasi: Complete Guide for Travelers</image:caption>
     </image:image>
+    <image:image>
+      <image:loc>https://www.mosaichostels.com/images/varanasi/ghat-boats-dusk-1600.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mosaichostels.com/blog/things-to-do-varanasi-local-guide/</loc>
@@ -328,12 +331,18 @@
       <image:loc>https://www.mosaichostels.com/images/varanasi/painted-doorway-1600.jpg</image:loc>
       <image:caption>Painted doorway with a carved wooden door in the old city</image:caption>
     </image:image>
+    <image:image>
+      <image:loc>https://www.mosaichostels.com/images/varanasi/ghat-temple-spire-1600.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mosaichostels.com/blog/best-time-to-visit-varanasi-month-by-month/</loc>
     <image:image>
       <image:loc>https://www.mosaichostels.com/images/varanasi/festival-procession-1600.jpg</image:loc>
       <image:caption>A festival procession through the old city, Varanasi</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mosaichostels.com/images/varanasi/sunrise-sandbank-1600.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -349,12 +358,18 @@
       <image:loc>https://www.mosaichostels.com/images/unnamed.jpg</image:loc>
       <image:caption>Varanasi Backpacker Budget: Daily Cost Breakdown</image:caption>
     </image:image>
+    <image:image>
+      <image:loc>https://www.mosaichostels.com/images/varanasi/golden-flatbread-1600.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mosaichostels.com/blog/is-varanasi-safe-general-guide/</loc>
     <image:image>
       <image:loc>https://www.mosaichostels.com/images/IMG_4451.jpg</image:loc>
       <image:caption>Is Varanasi Safe? A General Safety Guide for Every Traveler</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mosaichostels.com/images/varanasi/red-lattice-shrine-1600.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -370,12 +385,18 @@
       <image:loc>https://www.mosaichostels.com/images/varanasi/ghat-boats-dusk-1600.jpg</image:loc>
       <image:caption>Boats along the Ganga ghats at dusk, Varanasi</image:caption>
     </image:image>
+    <image:image>
+      <image:loc>https://www.mosaichostels.com/images/varanasi/pilgrims-on-steps-1600.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mosaichostels.com/blog/dorm-vs-private-room-varanasi-hostel/</loc>
     <image:image>
       <image:loc>https://www.mosaichostels.com/images/IMG_1933.jpg</image:loc>
       <image:caption>Dorm vs Private Room in Varanasi: Which Should You Book?</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mosaichostels.com/images/IMG_1931-1.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -384,6 +405,9 @@
       <image:loc>https://www.mosaichostels.com/images/varanasi/boat-vendor-night-1600.jpg</image:loc>
       <image:caption>A boat vendor on the Ganga at night, Varanasi</image:caption>
     </image:image>
+    <image:image>
+      <image:loc>https://www.mosaichostels.com/images/varanasi/sunrise-from-boat-1600.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mosaichostels.com/blog/varanasi-3-5-day-itinerary-slow-travel/</loc>
@@ -391,12 +415,21 @@
       <image:loc>https://www.mosaichostels.com/images/varanasi/har-har-mahadev-gate-1600.jpg</image:loc>
       <image:caption>A gateway near the ghats marked Har Har Mahadev, Varanasi</image:caption>
     </image:image>
+    <image:image>
+      <image:loc>https://www.mosaichostels.com/images/varanasi/mist-boats-1600.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mosaichostels.com/blog/co-working-spaces-cafes-assi-ghat/</loc>
     <image:image>
       <image:loc>https://www.mosaichostels.com/images/varanasi/marigold-diya-basket-1600.jpg</image:loc>
       <image:caption>Earthen lamps lit along the ghats during Dev Deepawali</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mosaichostels.com/images/IMG_1928.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mosaichostels.com/images/varanasi/poha-bowl-1600.jpg</image:loc>
     </image:image>
   </url>
   <url>

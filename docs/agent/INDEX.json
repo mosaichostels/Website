@@ -162,7 +162,7 @@
         ".claude/seo/live_check.py",
         ".claude/seo/live_check.json"
       ],
-      "tokens_est": 431
+      "tokens_est": 460
     },
     {
       "file": "FLOWS/payment-recovery.md",
@@ -297,7 +297,7 @@
       "read_when": "starting ANY task (current state, recent work, open items).",
       "verified_commit": "2026-12-07 @ d8acb38",
       "covers": [],
-      "tokens_est": 8602
+      "tokens_est": 8672
     },
     {
       "file": "STRUCTURE.md",

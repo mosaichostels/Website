@@ -18,4 +18,5 @@ edit html / components / styles / .htaccess
 ```
 Failure paths: verify.sh fails -> fix, commit nothing. Drift not clean -> do not IndexNow. A redirect target that is a directory must end in `/` (GOTCHAS).
 Files involved by change type: CONVENTIONS "New blog post checklist" / "New page checklist".
+Blog entries in `sitemap-images.xml` use the content images' `<img src>` URLs, including images inside `<picture>`.
 Push: pushing needs the owner's approval. Site deploy is by FTP, not by git push (no CI).
