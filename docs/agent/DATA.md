@@ -1,5 +1,5 @@
 Read when: touching order files, rate-limit state, SEO ledger/report data, or asking "where is X stored" (there is no database).
-Verified: 2026-12-14 @ 52f3a44
+Verified: 2026-12-14 @ 600d9b4
 Covers: api/lib/config.php,api/lib/booking.php,api/create-order.php,api/cancel-booking.php,api/reconcile-pending.php,seo-reports/data/*
 
 # Data

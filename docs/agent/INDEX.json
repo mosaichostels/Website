@@ -65,7 +65,7 @@
     {
       "file": "DATA.md",
       "read_when": "touching order files, rate-limit state, SEO ledger/report data, or asking \"where is X stored\" (there is no database).",
-      "verified_commit": "2026-12-14 @ 52f3a44",
+      "verified_commit": "2026-12-14 @ 600d9b4",
       "covers": [
         "api/lib/config.php",
         "api/lib/booking.php",
