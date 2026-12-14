@@ -65,7 +65,7 @@
     {
       "file": "DATA.md",
       "read_when": "touching order files, rate-limit state, SEO ledger/report data, or asking \"where is X stored\" (there is no database).",
-      "verified_commit": "2026-12-07 @ d8acb38",
+      "verified_commit": "2026-12-14 @ 52f3a44",
       "covers": [
         "api/lib/config.php",
         "api/lib/booking.php",
@@ -74,7 +74,7 @@
         "api/reconcile-pending.php",
         "seo-reports/data/*"
       ],
-      "tokens_est": 954
+      "tokens_est": 971
     },
     {
       "file": "DECISIONS.md",
@@ -297,7 +297,7 @@
       "read_when": "starting ANY task (current state, recent work, open items).",
       "verified_commit": "2026-12-07 @ d8acb38",
       "covers": [],
-      "tokens_est": 8520
+      "tokens_est": 8602
     },
     {
       "file": "STRUCTURE.md",

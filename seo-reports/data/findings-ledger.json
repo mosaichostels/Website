@@ -3338,7 +3338,7 @@
       "baseline": null,
       "check": null,
       "claim": "llms-full.txt returns 404; llms.txt has no Optional: link pointing to full-text version; AI agents must crawl individual pages instead of one consolidated fetch",
-      "commit": null,
+      "commit": "pending",
       "confidence": 1.0,
       "created": "2026-11-19",
       "effort": 1,
@@ -3351,8 +3351,8 @@
       "sources": [
         "seo-agentic"
       ],
-      "status": "verified",
-      "updated": "2026-11-19"
+      "status": "fixed",
+      "updated": "2026-12-14"
     },
     {
       "baseline": null,
@@ -3378,7 +3378,7 @@
       "baseline": null,
       "check": null,
       "claim": "openingHours, checkInTime, checkOutTime absent from Hostel schema; factor 5 in Whitespark 2026 ranking signals; hostel operates 24h with fixed check-in/out windows",
-      "commit": null,
+      "commit": "pending",
       "confidence": 1.0,
       "created": "2026-11-19",
       "effort": 1,
@@ -3391,8 +3391,8 @@
       "sources": [
         "seo-maps"
       ],
-      "status": "verified",
-      "updated": "2026-11-19"
+      "status": "fixed",
+      "updated": "2026-12-14"
     },
     {
       "baseline": null,
@@ -3955,7 +3955,157 @@
       ],
       "status": "verified",
       "updated": "2026-12-07"
+    },
+    {
+      "baseline": null,
+      "check": {
+        "defect_if": "present",
+        "pattern": "Budget Hostel in Varanasi near Assi Ghat | Backpacker Stay",
+        "target": "about.html",
+        "where": "local"
+      },
+      "claim": "OG description mismatch on about, contact, gallery \u2014 og:description uses site-wide default instead of page-specific text",
+      "commit": "pending",
+      "confidence": 1.0,
+      "created": "2026-12-14",
+      "effort": 1,
+      "evidence": "",
+      "id": "F-0155",
+      "impact": 2,
+      "measured": null,
+      "note": "check confirmed the defect",
+      "priority": 2.0,
+      "sources": [
+        "seo-content"
+      ],
+      "status": "fixed",
+      "updated": "2026-12-14"
+    },
+    {
+      "baseline": null,
+      "check": {
+        "defect_if": "absent",
+        "pattern": "checkoutTime",
+        "target": "index.html",
+        "where": "local"
+      },
+      "claim": "Missing checkoutTime in Hostel JSON-LD \u2014 checkinTime exists but no checkoutTime (FAQ says 10:30 AM)",
+      "commit": null,
+      "confidence": 0.8,
+      "created": "2026-12-14",
+      "effort": 1,
+      "evidence": "",
+      "id": "F-0156",
+      "impact": 1,
+      "measured": null,
+      "note": "check found no defect: the claim was wrong",
+      "priority": 0.8,
+      "sources": [
+        "seo-schema"
+      ],
+      "status": "rejected",
+      "updated": "2026-12-14"
+    },
+    {
+      "baseline": null,
+      "check": {
+        "defect_if": "absent",
+        "pattern": "Claude-SearchBot",
+        "target": "robots.txt",
+        "where": "local"
+      },
+      "claim": "Claude-SearchBot missing from robots.txt \u2014 ClaudeBot (training) has entry but Claude-SearchBot (search/citation) does not",
+      "commit": "pending",
+      "confidence": 0.7,
+      "created": "2026-12-14",
+      "effort": 1,
+      "evidence": "",
+      "id": "F-0157",
+      "impact": 1,
+      "measured": null,
+      "note": "check confirmed the defect",
+      "priority": 0.7,
+      "sources": [
+        "seo-geo"
+      ],
+      "status": "fixed",
+      "updated": "2026-12-14"
+    },
+    {
+      "baseline": null,
+      "check": {
+        "defect_if": "absent",
+        "pattern": "4.3",
+        "target": "llms.txt",
+        "where": "local"
+      },
+      "claim": "llms.txt missing rating and review summary \u2014 no mention of 4.3/5 or review count",
+      "commit": "pending",
+      "confidence": 0.5,
+      "created": "2026-12-14",
+      "effort": 1,
+      "evidence": "",
+      "id": "F-0158",
+      "impact": 2,
+      "measured": null,
+      "note": "check confirmed the defect",
+      "priority": 1.0,
+      "sources": [
+        "seo-geo"
+      ],
+      "status": "fixed",
+      "updated": "2026-12-14"
+    },
+    {
+      "baseline": null,
+      "check": {
+        "defect_if": "present",
+        "pattern": "14583",
+        "target": "images/hostelworld.webp",
+        "where": "local"
+      },
+      "claim": "hostelworld.webp is 14583px wide (170KB) rendered at 110px on /book-now",
+      "commit": null,
+      "confidence": 1.0,
+      "created": "2026-12-14",
+      "effort": 1,
+      "evidence": "",
+      "id": "F-0159",
+      "impact": 2,
+      "measured": null,
+      "note": "check could not run: 'utf-8' codec can't decode byte 0x9b in position 5: invalid start byte",
+      "priority": 2.0,
+      "sources": [
+        "seo-visual"
+      ],
+      "status": "open",
+      "updated": "2026-12-14"
+    },
+    {
+      "baseline": null,
+      "check": {
+        "defect_if": "present",
+        "pattern": "Assi Ghat Varanasi: Complete Guide",
+        "target": "blog/assi-ghat-varanasi-complete-guide/index.html",
+        "where": "local"
+      },
+      "claim": "Assi Ghat complete guide: 6394 impressions, 0.05% CTR at pos 8.9 \u2014 title/meta not matching distance/guide intent",
+      "commit": null,
+      "confidence": 0.8,
+      "created": "2026-12-14",
+      "effort": 2,
+      "evidence": "",
+      "id": "F-0160",
+      "impact": 4,
+      "measured": null,
+      "note": "check found no defect: the claim was wrong",
+      "priority": 1.6,
+      "sources": [
+        "seo-google"
+      ],
+      "status": "rejected",
+      "updated": "2026-12-14"
     }
   ],
-  "next_id": 155
+  "next_id": 161
 }
