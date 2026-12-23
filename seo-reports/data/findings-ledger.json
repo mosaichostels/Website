@@ -4105,7 +4105,157 @@
       ],
       "status": "rejected",
       "updated": "2026-12-14"
+    },
+    {
+      "baseline": null,
+      "check": {
+        "defect_if": "absent",
+        "pattern": "Content-Signal",
+        "target": "robots.txt",
+        "where": "local"
+      },
+      "claim": "Uncommitted robots.txt removes all 7 Content-Signal lines, contradicting owner decision 2026-11-09",
+      "commit": null,
+      "confidence": 1.0,
+      "created": "2026-12-23",
+      "effort": 1,
+      "evidence": "",
+      "id": "F-0161",
+      "impact": 4,
+      "measured": null,
+      "note": "check found no defect: the claim was wrong",
+      "priority": 4.0,
+      "sources": [
+        "seo-geo"
+      ],
+      "status": "rejected",
+      "updated": "2026-12-23"
+    },
+    {
+      "baseline": null,
+      "check": {
+        "defect_if": "absent",
+        "pattern": "Claude-SearchBot[\\s\\S]*?Disallow: /api/",
+        "target": "robots.txt",
+        "where": "local"
+      },
+      "claim": "Claude-SearchBot group in robots.txt missing Disallow: /api/ unlike all other bot groups",
+      "commit": null,
+      "confidence": 1.0,
+      "created": "2026-12-23",
+      "effort": 1,
+      "evidence": "",
+      "id": "F-0162",
+      "impact": 1,
+      "measured": null,
+      "note": "check found no defect: the claim was wrong",
+      "priority": 1.0,
+      "sources": [
+        "seo-agentic"
+      ],
+      "status": "rejected",
+      "updated": "2026-12-23"
+    },
+    {
+      "baseline": null,
+      "check": {
+        "defect_if": "absent",
+        "pattern": "#hostel",
+        "target": "blog/assi-ghat-varanasi-complete-guide/index.html",
+        "where": "local"
+      },
+      "claim": "16 blog post BlogPosting publisher has no @id linking to shared Hostel entity #hostel",
+      "commit": null,
+      "confidence": 0.7,
+      "created": "2026-12-23",
+      "effort": 2,
+      "evidence": "",
+      "id": "F-0163",
+      "impact": 2,
+      "measured": null,
+      "note": "check confirmed the defect",
+      "priority": 0.7,
+      "sources": [
+        "seo-schema"
+      ],
+      "status": "verified",
+      "updated": "2026-12-23"
+    },
+    {
+      "baseline": null,
+      "check": {
+        "defect_if": "absent",
+        "pattern": "\"geo\"",
+        "target": "dorms/index.html",
+        "where": "local"
+      },
+      "claim": "Dorms page Hostel schema stub missing geo, logo, checkinTime and sameAs properties",
+      "commit": null,
+      "confidence": 0.8,
+      "created": "2026-12-23",
+      "effort": 1,
+      "evidence": "",
+      "id": "F-0164",
+      "impact": 2,
+      "measured": null,
+      "note": "check confirmed the defect",
+      "priority": 1.6,
+      "sources": [
+        "seo-schema"
+      ],
+      "status": "verified",
+      "updated": "2026-12-23"
+    },
+    {
+      "baseline": null,
+      "check": {
+        "defect_if": "absent",
+        "pattern": "fetchpriority",
+        "target": "about.html",
+        "where": "local"
+      },
+      "claim": "About page story-photo-main is LCP at tablet/desktop but has no fetchpriority=high",
+      "commit": null,
+      "confidence": 0.6,
+      "created": "2026-12-23",
+      "effort": 1,
+      "evidence": "",
+      "id": "F-0165",
+      "impact": 2,
+      "measured": null,
+      "note": "check confirmed the defect",
+      "priority": 1.2,
+      "sources": [
+        "seo-visual"
+      ],
+      "status": "verified",
+      "updated": "2026-12-23"
+    },
+    {
+      "baseline": null,
+      "check": {
+        "defect_if": "present",
+        "pattern": "unnamed.jpg",
+        "target": "sitemap-images.xml",
+        "where": "local"
+      },
+      "claim": "sitemap-images.xml has 40 duplicate image:loc entries out of 99 total",
+      "commit": null,
+      "confidence": 0.8,
+      "created": "2026-12-23",
+      "effort": 1,
+      "evidence": "",
+      "id": "F-0166",
+      "impact": 1,
+      "measured": null,
+      "note": "check confirmed the defect",
+      "priority": 0.8,
+      "sources": [
+        "seo-sitemap"
+      ],
+      "status": "verified",
+      "updated": "2026-12-23"
     }
   ],
-  "next_id": 161
+  "next_id": 167
 }

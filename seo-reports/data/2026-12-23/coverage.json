@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-23",
+  "items": {
+    "ai-visibility": {
+      "reason": "13/13 crawlers 200, CC 0 captures",
+      "status": "done"
+    },
+    "audits:claude-seo-14": {
+      "reason": "15/15 agents completed",
+      "status": "done"
+    },
+    "extract:bing": {
+      "reason": "crawl stats and links",
+      "status": "done"
+    },
+    "extract:booking-probe": {
+      "reason": "status 200, latency 204ms",
+      "status": "done"
+    },
+    "extract:clarity": {
+      "reason": "sessions and engagement",
+      "status": "done"
+    },
+    "extract:commoncrawl": {
+      "reason": "0 captures CC-MAIN-2026-51",
+      "status": "done"
+    },
+    "extract:cwv": {
+      "reason": "used --fast mode",
+      "status": "skipped"
+    },
+    "extract:ga4": {
+      "reason": "organic sessions extracted",
+      "status": "done"
+    },
+    "extract:gbp": {
+      "reason": "gcloud auth missing in sandbox",
+      "status": "blocked"
+    },
+    "extract:gsc": {
+      "reason": "1174 queries, 28d overview",
+      "status": "done"
+    },
+    "extract:lighthouse": {
+      "reason": "used --fast mode",
+      "status": "skipped"
+    },
+    "keyword-demand": {
+      "reason": "242 striking-distance queries from GSC 90d, top clusters: distance, hostels-near, best-hostels, brand",
+      "status": "done"
+    },
+    "query-discovery": {
+      "reason": "no query-discovery extractor configured",
+      "status": "skipped"
+    }
+  }
+}

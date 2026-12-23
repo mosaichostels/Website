@@ -1,0 +1,25 @@
+{
+  "errors": [
+    "no mobile PSI score: https://www.mosaichostels.com/",
+    "no mobile PSI score: https://www.mosaichostels.com/blog/",
+    "no mobile PSI score: https://www.mosaichostels.com/about",
+    "no mobile PSI score: https://www.mosaichostels.com/contact",
+    "no mobile PSI score: https://www.mosaichostels.com/book-now"
+  ],
+  "fetched_at": "2026-12-14T19:54:45",
+  "findings": [],
+  "metrics": {
+    "crux_origin_forms_with_data": 0,
+    "crux_urls_checked": 24,
+    "crux_urls_with_data": 0,
+    "psi_mobile_perf_mean": null,
+    "psi_mobile_perf_min": null,
+    "psi_urls": 0
+  },
+  "source": "cwv",
+  "window": {
+    "days": 1,
+    "end": "2026-12-14",
+    "start": "2026-12-14"
+  }
+}

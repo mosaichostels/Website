@@ -1,0 +1,299 @@
+{
+  "ai_prompts": [],
+  "date": "2026-12-23",
+  "errors": [],
+  "google": [
+    {
+      "clicks": 0,
+      "core": true,
+      "impressions": 1,
+      "kind": "brand",
+      "misses": 2,
+      "page": "/",
+      "position": 5,
+      "query": "mosaic guesthouse",
+      "score": 3.717,
+      "small_sample": true,
+      "source": "gsc",
+      "streak": 0,
+      "window": {
+        "end": "2026-11-23",
+        "start": "2026-10-27"
+      }
+    },
+    {
+      "clicks": 0,
+      "core": true,
+      "impressions": 3,
+      "kind": "brand",
+      "misses": 2,
+      "page": "/",
+      "position": 4.666666666666666,
+      "query": "mosaic company",
+      "score": 2.091,
+      "small_sample": true,
+      "source": "gsc",
+      "streak": 0,
+      "window": {
+        "end": "2026-11-23",
+        "start": "2026-10-27"
+      }
+    },
+    {
+      "clicks": 0,
+      "core": true,
+      "impressions": 2,
+      "kind": "brand",
+      "misses": 1,
+      "page": null,
+      "position": 4,
+      "query": "mosaic varanasi hostel",
+      "score": 1.325,
+      "small_sample": true,
+      "source": "bing",
+      "streak": 0,
+      "window": {
+        "end": "2026-12-07",
+        "start": "2026-11-10"
+      }
+    },
+    {
+      "clicks": 0,
+      "core": true,
+      "impressions": 2,
+      "kind": "brand",
+      "misses": 1,
+      "page": null,
+      "position": 4,
+      "query": "mosiac varabani hostel",
+      "score": 1.325,
+      "small_sample": true,
+      "source": "bing",
+      "streak": 0,
+      "window": {
+        "end": "2026-12-07",
+        "start": "2026-11-10"
+      }
+    },
+    {
+      "clicks": 18,
+      "core": true,
+      "impressions": 699,
+      "kind": "brand",
+      "misses": 0,
+      "page": "/",
+      "position": 2.396280400572246,
+      "query": "mosaic hostel varanasi",
+      "score": 541.433,
+      "small_sample": false,
+      "source": "gsc",
+      "streak": 18,
+      "window": {
+        "end": "2026-12-20",
+        "start": "2026-11-23"
+      }
+    },
+    {
+      "clicks": 0,
+      "core": true,
+      "impressions": 50,
+      "kind": "brand",
+      "misses": 0,
+      "page": "/dorms/",
+      "position": 11.34,
+      "query": "mosaic hostel",
+      "score": 132.389,
+      "small_sample": false,
+      "source": "gsc",
+      "streak": 18,
+      "window": {
+        "end": "2026-12-20",
+        "start": "2026-11-23"
+      }
+    },
+    {
+      "clicks": 3,
+      "core": true,
+      "impressions": 44,
+      "kind": "brand",
+      "misses": 0,
+      "page": "/gallery",
+      "position": 5.409090909090909,
+      "query": "mosaic hostel varanasi photos",
+      "score": 93.869,
+      "small_sample": false,
+      "source": "gsc",
+      "streak": 15,
+      "window": {
+        "end": "2026-12-20",
+        "start": "2026-11-23"
+      }
+    },
+    {
+      "clicks": 4,
+      "core": true,
+      "impressions": 113,
+      "kind": "brand",
+      "misses": 0,
+      "page": "/",
+      "position": 2.230088495575221,
+      "query": "mosaic hotel varanasi",
+      "score": 87.528,
+      "small_sample": false,
+      "source": "gsc",
+      "streak": 18,
+      "window": {
+        "end": "2026-12-20",
+        "start": "2026-11-23"
+      }
+    },
+    {
+      "clicks": 0,
+      "core": true,
+      "impressions": 17,
+      "kind": "brand",
+      "misses": 0,
+      "page": "/",
+      "position": 9.235294117647058,
+      "query": "mosaic hostel varanasi reviews",
+      "score": 70.229,
+      "small_sample": true,
+      "source": "gsc",
+      "streak": 15,
+      "window": {
+        "end": "2026-12-20",
+        "start": "2026-11-23"
+      }
+    },
+    {
+      "clicks": 0,
+      "core": false,
+      "impressions": 14,
+      "kind": "brand",
+      "misses": 0,
+      "page": "/",
+      "position": 7,
+      "query": "mosaic hostel hostel official website",
+      "score": 57.835,
+      "small_sample": true,
+      "source": "gsc",
+      "streak": 1,
+      "window": {
+        "end": "2026-12-20",
+        "start": "2026-11-23"
+      }
+    },
+    {
+      "clicks": 1,
+      "core": true,
+      "impressions": 63,
+      "kind": "brand",
+      "misses": 0,
+      "page": "/",
+      "position": 2.3015873015873014,
+      "query": "mosaic varanasi",
+      "score": 48.799,
+      "small_sample": false,
+      "source": "gsc",
+      "streak": 18,
+      "window": {
+        "end": "2026-12-20",
+        "start": "2026-11-23"
+      }
+    },
+    {
+      "clicks": 0,
+      "core": false,
+      "impressions": 11,
+      "kind": "brand",
+      "misses": 0,
+      "page": "/",
+      "position": 5.818181818181818,
+      "query": "mosaic hostel varanasi prices",
+      "score": 45.442,
+      "small_sample": true,
+      "source": "gsc",
+      "streak": 1,
+      "window": {
+        "end": "2026-12-20",
+        "start": "2026-11-23"
+      }
+    },
+    {
+      "clicks": 0,
+      "core": true,
+      "impressions": 7,
+      "kind": "brand",
+      "misses": 0,
+      "page": "/",
+      "position": 6.428571428571429,
+      "query": "mosaic",
+      "score": 28.918,
+      "small_sample": true,
+      "source": "gsc",
+      "streak": 18,
+      "window": {
+        "end": "2026-12-20",
+        "start": "2026-11-23"
+      }
+    },
+    {
+      "clicks": 0,
+      "core": true,
+      "impressions": 4,
+      "kind": "brand",
+      "misses": 0,
+      "page": "/",
+      "position": 5,
+      "query": "mosaic hotel",
+      "score": 16.524,
+      "small_sample": true,
+      "source": "gsc",
+      "streak": 10,
+      "window": {
+        "end": "2026-12-20",
+        "start": "2026-11-23"
+      }
+    },
+    {
+      "clicks": 0,
+      "core": true,
+      "impressions": 2,
+      "kind": "brand",
+      "misses": 0,
+      "page": "/",
+      "position": 7.5,
+      "query": "hostel mosaic",
+      "score": 8.262,
+      "small_sample": true,
+      "source": "gsc",
+      "streak": 1,
+      "window": {
+        "end": "2026-12-20",
+        "start": "2026-11-23"
+      }
+    },
+    {
+      "clicks": 0,
+      "core": false,
+      "impressions": 1,
+      "kind": "brand",
+      "misses": 0,
+      "page": "/about",
+      "position": 6,
+      "query": "mosaic home hostel official website",
+      "score": 3.2,
+      "small_sample": true,
+      "source": "gsc",
+      "streak": 1,
+      "window": {
+        "end": "2026-12-20",
+        "start": "2026-11-23"
+      }
+    }
+  ],
+  "notes": [
+    "no measured Bing prompt matches top GA4 AI Assistant landing page"
+  ],
+  "stale_queries": false
+}

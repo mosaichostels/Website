@@ -20,6 +20,7 @@ Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /api/
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: PerplexityBot

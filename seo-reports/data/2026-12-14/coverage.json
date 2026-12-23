@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-14",
+  "items": {
+    "ai-visibility": {
+      "reason": "all crawlers 200 except bingbot/Applebot 403 (spoofed UA)",
+      "status": "done"
+    },
+    "audits:claude-seo-14": {
+      "reason": "14 of 15 agents completed; flow agent failed (could not fetch live site)",
+      "status": "done"
+    },
+    "extract:bing": {
+      "reason": "Bing host DNS resolution failed and the 55-second standalone retry timed out in backoff",
+      "status": "blocked"
+    },
+    "extract:booking-probe": {
+      "reason": "Site hostname could not be resolved on either attempt",
+      "status": "blocked"
+    },
+    "extract:clarity": {
+      "reason": "Export host DNS resolution failed on both attempts",
+      "status": "blocked"
+    },
+    "extract:commoncrawl": {
+      "reason": "Index host DNS resolution failed on both attempts",
+      "status": "blocked"
+    },
+    "extract:cwv": {
+      "reason": "CrUX and PSI returned no usable records or scores on either attempt because Google hosts could not be resolved",
+      "status": "blocked"
+    },
+    "extract:ga4": {
+      "reason": "Metadata request failed because the Google OAuth host could not be resolved",
+      "status": "blocked"
+    },
+    "extract:gbp": {
+      "reason": "Google OAuth token exchange failed with a connection error on both attempts",
+      "status": "blocked"
+    },
+    "extract:gsc": {
+      "reason": "DNS resolution failed before Search Console data or URL Inspection could be fetched",
+      "status": "blocked"
+    },
+    "extract:lighthouse": {
+      "reason": "All 24 PSI requests failed and SQLite could not open the drift database; the 35-second retry timed out after more PSI request failures",
+      "status": "blocked"
+    },
+    "keyword-demand": {
+      "reason": "GSC 90-day striking-distance query + Bing cross-check (0 exact impressions)",
+      "status": "done"
+    },
+    "query-discovery": {
+      "reason": "missing GSC 28-day query-to-page data; missing Bing query data; missing usable search queries; previous selection reused",
+      "status": "blocked"
+    }
+  }
+}

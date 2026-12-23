@@ -1,0 +1,17 @@
+{
+  "errors": [
+    "no daily rows",
+    "link_counts empty: Bing's API undercounts inbound links; read the Webmaster UI"
+  ],
+  "fetched_at": "2026-12-23T08:28:23",
+  "findings": [],
+  "metrics": {
+    "clicks": null,
+    "crawl_errors": null,
+    "impressions": null,
+    "inbound_links_api": null,
+    "pages_in_index": null
+  },
+  "source": "bing",
+  "window": null
+}
